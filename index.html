@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-Dwd12Son.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CCgv3vaH.css">
+    <script type="module" crossorigin src="./assets/index-DT61H5cX.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CVbAXWtU.css">
   </head>
   <body>
     <header>
@@ -25,9 +25,6 @@
       <button data-panel="builder">Сборка ПК</button>
       <button data-panel="telemetry">Охлаждение</button>
       <button data-panel="library">Сравнение</button>
-      <button data-panel="roadmap" aria-controls="roadmap" aria-expanded="false" aria-label="Планы обновления">
-        Планы<span> обновления</span>
-      </button>
       <button
         data-panel="suggest"
         title="Добавить свои комплектующие"
@@ -35,7 +32,10 @@
         aria-expanded="false"
         aria-label="Добавить свои комплектующие"
       >
-        + <span>Добавить свои комплектующие</span>
+        + Добавить<span> свои комплектующие</span>
+      </button>
+      <button data-panel="roadmap" aria-controls="roadmap" aria-expanded="false" aria-label="Планы обновления">
+        Планы<span> обновления</span>
       </button>
     </div>
     <div id="tools" aria-label="Инструменты сцены">
@@ -195,11 +195,15 @@
         <section id="suggest-review" hidden>
           <pre></pre>
           <button id="suggest-copy">Скопировать список</button>
-          <a target="_blank" rel="noopener noreferrer">Открыть заявку на GitHub ↗</a>
+          <a id="suggest-mail">Открыть письмо в почте ↗</a>
+          <p>
+            Нажмите «Отправить» в почтовом приложении. Если оно не открылось, скопируйте список и отправьте его на
+            <strong id="suggest-address">andreygasay00@gmail.com</strong> с темой «AirFlow Lab — заявка в каталог».
+          </p>
         </section>
         <p>
-          Черновик хранится в этом браузере. Для отправки войдите в GitHub и подтвердите создание публичной заявки. Не
-          указывайте личные данные. Модели попадут в каталог после проверки.
+          Черновик хранится в этом браузере. Регистрация на сайте не нужна. Владелец каталога увидит ваш адрес
+          отправителя. Модели добавляются после проверки.
         </p>
         <button id="suggest-clear">Очистить черновик</button>
       </aside>
