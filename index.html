@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-D-1PIDSN.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-44FdMIue.css">
+    <script type="module" crossorigin src="./assets/index-OGQDdBs9.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dp1irQUT.css">
   </head>
   <body>
     <header>
@@ -178,7 +178,7 @@
             <select id="quick-group" aria-label="Выделить группу в 3D" hidden></select>
             <div class="mount-head mount-modes">
               <button id="multi-fans" aria-pressed="false" title="Также Ctrl или Shift и клик">Выбрать несколько</button>
-              <button data-cool="groups" aria-pressed="false">Группы</button>
+              <button id="edit-curve" data-cool="curve" aria-pressed="false" hidden>Кривая</button>
               <button id="aio-bank">Вентиляторы СЖО</button>
               <button data-cool="aio" aria-pressed="false">СЖО</button>
             </div>
@@ -192,7 +192,7 @@
               <div class="mount-head">
                 <button id="batch-apply">Применить</button>
                 <button id="batch-auto" hidden>По кривой</button>
-                <button id="batch-group">＋ Группа</button>
+                <button id="batch-group">Создать группу</button>
                 <button id="batch-remove">Удалить</button>
               </div>
             </div>
@@ -615,14 +615,17 @@
           </p>
           <div id="fan-config-host"></div>
         </section>
-        <section id="cool-groups" hidden>
-          <label>Группа<select id="group-picker"></select></label>
-          <label>Название<input id="group-name" maxlength="36" placeholder="Например, передняя панель" /></label>
-          <div id="group-members"></div>
-          <small>Выберите вентиляторы в списке или в 3D с Ctrl или Shift. Сохранение заменяет состав группы. Участники переходят на общую кривую вместо индивидуальной или хаба.</small>
-          <div class="group-actions"><button id="group-save">Создать группу</button><button id="group-delete" hidden>Распустить</button></div>
+        <section id="cool-curve" hidden>
+          <strong id="curve-title"></strong>
+          <small id="curve-scope"></small>
           <div id="group-curve"></div>
+          <div class="curve-actions">
+            <button id="curve-enable">Применить кривую</button>
+            <button id="curve-manual">Вручную</button>
+            <button id="curve-reset">По умолчанию</button>
+          </div>
           <output id="group-status" role="status"></output>
+          <button id="group-delete" hidden>Распустить группу</button>
         </section>
         <section id="cool-parts" hidden><div id="internal-fans"></div></section>
         <section id="cool-aio" hidden>
