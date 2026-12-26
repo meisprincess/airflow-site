@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-D_CpE_0w.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CZfOzGYX.css">
+    <script type="module" crossorigin src="./assets/index-D-1PIDSN.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-44FdMIue.css">
   </head>
   <body>
     <header>
@@ -164,6 +164,7 @@
           <div id="heat-info"></div>
         </div>
         <div id="controls-bar">
+          <button id="pc-power" title="Выключить ПК" aria-label="Выключить ПК" aria-pressed="true">⏻</button>
           <button id="btn-flow">⏸ Пауза потока</button>
           <button id="btn-rotate">⟳ Автовращение</button>
           <button id="move-fans" aria-pressed="false" title="Добавлять и перетаскивать вентиляторы в 3D">Вентиляторы 3D</button>
@@ -174,6 +175,7 @@
               <button aria-pressed="false" data-cool="fans">Поток</button>
               <button aria-pressed="false" data-cool="parts">CPU и GPU</button>
             </div>
+            <select id="quick-group" aria-label="Выделить группу в 3D" hidden></select>
             <div class="mount-head mount-modes">
               <button id="multi-fans" aria-pressed="false" title="Также Ctrl или Shift и клик">Выбрать несколько</button>
               <button data-cool="groups" aria-pressed="false">Группы</button>
@@ -249,7 +251,7 @@
       <aside id="roadmap" aria-labelledby="roadmap-title" hidden>
         <button class="dismiss" aria-label="Закрыть планы обновления">×</button>
         <h2 id="roadmap-title">Планы обновления</h2>
-        <h3>В планах <span>29 задач</span></h3>
+        <h3>В планах <span>27 задач</span></h3>
         <details data-stage="6" class="high" open>
           <summary>
             <small>Этап 6 · 7 задач</small>
@@ -293,19 +295,19 @@
         </details>
         <details data-stage="9" class="medium">
           <summary>
-            <small>Этап 9 · 3 задачи</small>
+            <small>Этап 9 · 2 задачи</small>
             <span>Средний приоритет</span>
             <strong>Интерактивная сборка</strong>
           </summary>
           <ul>
             <li>Показывать пошаговую установку деталей в 3D с подсказками о порядке монтажа.</li>
             <li>Воспроизводить разборку корпуса и показывать, что нужно снять для замены выбранной детали.</li>
-            <li>Добавить анимацию включения и выключения ПК с плавным запуском вентиляторов и подсветки.</li>
           </ul>
+          <p class="task-done">✓ Выполнено · Плавный запуск и остановка вентиляторов и подсветки · кнопка питания внизу.</p>
         </details>
         <details data-stage="10" class="medium">
           <summary>
-            <small>Этап 10 · 3 задачи</small>
+            <small>Этап 10 · 2 задачи</small>
             <span>Средний приоритет</span>
             <strong>Производительность и сравнение деталей</strong>
           </summary>
@@ -318,8 +320,8 @@
               Сопоставлять результаты тестов процессоров и видеокарт и прогнозировать FPS в играх для выбранного
               разрешения и настроек.
             </li>
-            <li>Оценивать, когда начнётся троттлинг и насколько упадут частоты и FPS после прогрева.</li>
           </ul>
+          <p class="task-done">✓ Выполнено · Прогноз троттлинга, частот и FPS после прогрева · «Охлаждение» → «Датчики».</p>
         </details>
         <details data-stage="12" class="medium">
           <summary>
@@ -482,6 +484,16 @@
             <small>Сейчас → прогноз при текущем потоке</small>
             <div id="thermal-forecast"></div>
           </section>
+          <details class="advanced" id="throttle" open>
+            <summary>Троттлинг и FPS после прогрева</summary>
+            <div class="limit-fields">
+              <label>CPU, °C<input id="cpu-limit" type="number" min="40" max="120" value="95" /></label>
+              <label>GPU, °C<input id="gpu-limit" type="number" min="40" max="120" value="85" /></label>
+              <label>FPS до<input id="base-fps" type="number" min="1" max="2000" value="120" /></label>
+            </div>
+            <div id="throttle-result"></div>
+            <small>Оценка при неизменных нагрузке и обдуве. Задайте пороги и исходный FPS для своей игры. Частоты отсчитываются от Boost из каталога. Модель связывает мощность с кубом частоты и учитывает большее из двух замедлений. Лимиты по умолчанию условные.</small>
+          </details>
           <details class="advanced" id="room-panel">
             <summary>Помещение · Room Simulation</summary>
             <label><input id="room-enabled" type="checkbox" /> Показать стол и стену</label>
