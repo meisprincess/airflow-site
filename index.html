@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-C7PMLtPT.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-naFWq01I.css">
+    <script type="module" crossorigin src="./assets/index-BVvt7kWa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CeU7WnpS.css">
   </head>
   <body>
     <header>
@@ -44,7 +44,7 @@
         <svg viewBox="0 0 24 24"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M2 16h11a3 3 0 1 1-3 3" /></svg
         >Поток
       </button>
-      <button id="thermal" aria-pressed="false">
+      <button id="thermal" aria-pressed="false" title="Температуры, вихри и давление">
         <svg viewBox="0 0 24 24">
           <path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 8v10" />
           <circle cx="12" cy="18" r="1" /></svg
@@ -131,8 +131,30 @@
         <div id="heat-key" hidden>
           <select id="heat-mode" aria-label="Режим анализа воздуха">
             <option value="heat">Температуры</option>
+            <option value="surface">Нагрев деталей</option>
+            <option value="vortex">Завихрения</option>
+            <option value="pressure">Давление</option>
             <option value="flow">Застой и возврат</option>
           </select>
+          <select hidden id="surface-part" aria-label="Деталь для тепловой карты">
+            <option value="">Все детали</option>
+            <option value="cpu">CPU</option>
+            <option value="cooler">Кулер / СЖО</option>
+            <option value="gpu">Видеокарта</option>
+            <option value="ram">Память</option>
+            <option value="storage">Диск</option>
+            <option value="mb">Материнская плата</option>
+            <option value="psu">Блок питания</option>
+          </select>
+          <div id="slice-controls" hidden>
+            <select id="slice-axis" aria-label="Плоскость среза">
+              <option value="0">YZ · сбоку</option>
+              <option value="1">XZ · сверху</option>
+              <option value="2">XY · спереди</option>
+            </select>
+            <input id="slice-pos" type="range" min="0" max="100" value="50" aria-label="Положение среза" />
+            <output id="slice-depth" for="slice-pos"></output>
+          </div>
           <span id="heat-scale"><span id="heat-low"></span><i></i><span id="heat-high"></span></span>
           <div id="heat-values"></div>
           <div id="heat-info"></div>
@@ -157,7 +179,7 @@
       <aside id="roadmap" aria-labelledby="roadmap-title" hidden>
         <button class="dismiss" aria-label="Закрыть планы обновления">×</button>
         <h2 id="roadmap-title">Планы обновления</h2>
-        <h3>В планах <span>32 задачи</span></h3>
+        <h3>В планах <span>29 задач</span></h3>
         <details data-stage="6" class="high" open>
           <summary>
             <small>Этап 6 · 7 задач</small>
@@ -172,18 +194,6 @@
             <li>Сохранять избранные комплектующие и вручную вводить характеристики деталей, которых нет в каталоге.</li>
             <li>Показывать историю цен на комплектующие.</li>
             <li>Автоматически подбирать совместимую сборку под бюджет, задачи пользователя и требования к шуму.</li>
-          </ul>
-        </details>
-        <details data-stage="11" class="high">
-          <summary>
-            <small>Этап 11 · 3 задачи</small>
-            <span>Высокий приоритет</span>
-            <strong>Расширенная физика</strong>
-          </summary>
-          <ul>
-            <li>Моделировать завихрения и турбулентность в местах столкновения воздушных потоков.</li>
-            <li>Показывать на 3D-моделях, какие участки поверхности каждой детали нагреваются сильнее всего.</li>
-            <li>Отображать перепады давления внутри корпуса на срезах в выбранной плоскости.</li>
           </ul>
         </details>
         <details data-stage="15" class="high">
@@ -280,7 +290,7 @@
             <li>Менять время суток и освещение комнаты, чтобы оценить вид рабочего места днём и ночью.</li>
           </ul>
         </details>
-        <h3 class="completed-title">Выполнено <span>6 из 15 этапов</span></h3>
+        <h3 class="completed-title">Выполнено <span>7 из 15 этапов</span></h3>
         <details data-stage="1" class="done">
           <summary>
             <small>Этап 1</small>
@@ -348,6 +358,17 @@
           <p>
             В «Охлаждении» настройте стол, стены и нишу в Room Simulation, соберите контур CPU и GPU в Custom Loop или
             подключите журнал локальных датчиков в Real PC Sync.
+          </p>
+        </details>
+        <details data-stage="11" class="done">
+          <summary>
+            <small>Этап 11</small>
+            <span>Выполнено ✓</span>
+            <strong>Расширенная физика</strong>
+          </summary>
+          <p>
+            В «Нагреве» доступны завихрения, тепловая карта деталей с измерением по нажатию и срезы давления в трёх
+            плоскостях. Расчёт учитывает турбулентное перемешивание встречных потоков.
           </p>
         </details>
       </aside>
