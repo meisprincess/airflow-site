@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-BRX_pxg6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D0xiZ2zp.css">
+    <script type="module" crossorigin src="./assets/index-DUKNOIFC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bv0ZHAsY.css">
   </head>
   <body>
     <header>
@@ -172,7 +172,13 @@
               <strong id="mount-title">Новый вентилятор</strong>
               <button id="mount-new" hidden>＋ Добавить</button>
               <button aria-pressed="false" data-cool="fans">Поток</button>
-              <button aria-pressed="false" data-cool="parts">СЖО и чипы</button>
+              <button aria-pressed="false" data-cool="parts">CPU и GPU</button>
+            </div>
+            <div class="mount-head mount-modes">
+              <button id="multi-fans" aria-pressed="false" title="Также Ctrl или Shift и клик">Выбрать несколько</button>
+              <button data-cool="groups" aria-pressed="false">Группы</button>
+              <button id="aio-bank">Вентиляторы СЖО</button>
+              <button data-cool="aio" aria-pressed="false">СЖО</button>
             </div>
             <div class="mount-options">
               <label>Размер<select id="mount-size"><option value="120">120 мм</option><option value="140">140 мм</option></select></label>
@@ -448,7 +454,7 @@
       <!-- Правая панель: температуры -->
       <aside id="telemetry" hidden>
         <button class="dismiss" aria-label="Закрыть охлаждение">×</button>
-        <h2>Охлаждение</h2>
+        <h2 id="cool-heading">Охлаждение</h2>
         <div class="cool-tabs">
           <button data-cool="temp" aria-pressed="true">Датчики</button>
           <button id="open-mounts">Вентиляторы 3D ↗</button>
@@ -582,7 +588,17 @@
           </p>
           <div id="fan-config-host"></div>
         </section>
-        <section id="cool-parts" hidden>
+        <section id="cool-groups" hidden>
+          <label>Группа<select id="group-picker"></select></label>
+          <label>Название<input id="group-name" maxlength="36" placeholder="Например, передняя панель" /></label>
+          <div id="group-members"></div>
+          <small>Выберите вентиляторы в списке или в 3D с Ctrl или Shift. Сохранение заменяет состав группы. Участники переходят на общую кривую вместо индивидуальной или хаба.</small>
+          <div class="group-actions"><button id="group-save">Создать группу</button><button id="group-delete" hidden>Распустить</button></div>
+          <div id="group-curve"></div>
+          <output id="group-status" role="status"></output>
+        </section>
+        <section id="cool-parts" hidden><div id="internal-fans"></div></section>
+        <section id="cool-aio" hidden>
           <div id="rad-settings" class="assembly">
             <label for="rad-position">Крепление СЖО</label>
             <select id="rad-position">
@@ -599,7 +615,6 @@
             >
           </div>
           <div id="rad-options"></div>
-          <div id="internal-fans"></div>
           <details class="advanced" id="loop-panel">
             <summary>Жидкостный контур · Custom Loop</summary>
             <small id="loop-tip"></small>
