@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-CQBn7zdj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dlxhhel8.css">
+    <script type="module" crossorigin src="./assets/index-BicYt2LL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DsuPCPc7.css">
   </head>
   <body>
     <header>
@@ -167,7 +167,14 @@
           <button id="btn-flow">⏸ Пауза потока</button>
           <button id="btn-rotate">⟳ Автовращение</button>
           <button id="move-fans" aria-pressed="false" title="Добавлять и перетаскивать вентиляторы в 3D">Вентиляторы 3D</button>
-          <span id="mount-help" role="status" hidden></span>
+          <div id="mount-tools" hidden>
+            <div class="mount-options">
+              <label>Размер<select id="mount-size"><option value="120">120 мм</option><option value="140">140 мм</option></select></label>
+              <label>Модель<select id="mount-model"></select></label>
+              <label>Направление<select id="mount-role"><option value="auto">По зоне</option><option value="intake">Вдув</option><option value="exhaust">Выдув</option></select></label>
+            </div>
+            <span id="mount-help" role="status"></span>
+          </div>
           <label class="rpm-ctl">
             Все вентиляторы
             <input type="range" id="rpm" min="0.4" max="1.5" step="0.05" value="1" />
@@ -328,7 +335,7 @@
             <span>Выполнено ✓</span>
             <strong>Установка и перемещение вентиляторов в 3D</strong>
           </summary>
-          <p>Нажмите «Вентиляторы 3D» на нижней панели. Нажмите «+» для установки или перетащите вентилятор на свободное крепление. Размер и модель задаются в разделе «Охлаждение».</p>
+          <p>Нажмите «Вентиляторы 3D» на нижней панели. Выберите размер, модель и направление, затем нажмите «+». Для переноса перетащите вентилятор, для удаления нажмите на него и подтвердите снятие.</p>
         </details>
         <details data-stage="1" class="done">
           <summary>
@@ -613,6 +620,14 @@
     </main>
     <footer class="site-credit">powered by gasay.technology</footer>
 
+    <dialog id="remove-fan" aria-labelledby="remove-title">
+      <h2 id="remove-title">Снять вентилятор?</h2>
+      <p id="remove-info"></p>
+      <form method="dialog">
+        <button value="cancel" autofocus>Отмена</button>
+        <button value="remove" id="remove-confirm">Удалить</button>
+      </form>
+    </dialog>
     <dialog id="bench" aria-labelledby="test-heading">
       <div class="test-head">
         <h2 id="test-heading">AirFlow Battle</h2>
