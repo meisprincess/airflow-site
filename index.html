@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
+    <link rel="icon" href="data:," />
+    
+    <script type="module" crossorigin src="./assets/index-ByTx0vqE.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DzavoTAf.css">
+  </head>
+  <body>
+    <header>
+      <div class="logo">AirFlow<span>Lab</span></div>
+      <nav>
+        <span class="nav-note">Соберите ПК — посмотрите, как по нему идёт воздух</span>
+      </nav>
+    </header>
+
+    <div id="modes">
+      <button data-panel="builder">Сборка ПК</button>
+      <button data-panel="telemetry">Охлаждение</button>
+      <button data-panel="library">Сравнение</button>
+      <button data-panel="roadmap" aria-controls="roadmap" aria-expanded="false" aria-label="Планы обновления">
+        Планы<span> обновления</span>
+      </button>
+    </div>
+    <div id="tools" aria-label="Инструменты сцены">
+      <button id="pick-case">
+        <svg viewBox="0 0 24 24">
+          <rect x="5" y="2" width="14" height="20" rx="2" />
+          <circle cx="12" cy="9" r="4" />
+          <path d="M9 17h6" /></svg
+        >Корпус
+      </button>
+      <button id="arrows" title="⊙ К зрителю · ⊗ От зрителя" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4l5 5M4 17l5-5" /></svg>Стрелки
+      </button>
+      <button id="particles" aria-pressed="true">
+        <svg viewBox="0 0 24 24"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M2 16h11a3 3 0 1 1-3 3" /></svg
+        >Поток
+      </button>
+      <button id="thermal" aria-pressed="false">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 8v10" />
+          <circle cx="12" cy="18" r="1" /></svg
+        >Нагрев
+      </button>
+      <button id="reset-view">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+          <circle cx="12" cy="12" r="4" /></svg
+        >Ракурс
+      </button>
+    </div>
+    <div id="drop-targets" aria-hidden="true"></div>
+    <main>
+      <!-- Левая панель: сборка в стиле таблицы -->
+      <aside id="builder" hidden>
+        <button class="dismiss" aria-label="Закрыть сборку">×</button>
+        <h2>Сборка</h2>
+        <details id="mount-settings" class="assembly" open>
+          <summary>Монтаж и совместимость</summary>
+          <label><input id="gpu-vertical" type="checkbox" /> Вертикальная видеокарта</label>
+          <label><input id="rad-front" type="checkbox" /> Перенести СЖО вперёд</label>
+          <small id="rad-note"></small>
+          <label>Толщина радиатора, мм <input id="rad-mm" type="number" min="15" max="65" step="1" value="28" /></label>
+          <small>Если толщина неизвестна, используется оценка 28 мм. Толщина вентиляторов добавляется отдельно.</small>
+          <label><input id="move-fans" type="checkbox" /> Перетаскивать вентиляторы в 3D</label>
+          <small>Цели «+» доступны для одинаковых размеров и моделей. Для выхода снимите галочку.</small>
+          <details id="fit-details">
+            <summary id="fit-count">Проверка сборки</summary>
+            <ul id="fit-results"></ul>
+            <small
+              >Зазоры приближённые, по габаритным объёмам. Красным отмечены пересечения. Для разветвителей проверьте
+              допустимый ток разъёма по документации платы.</small
+            >
+          </details>
+        </details>
+        <details class="assembly" id="layers">
+          <summary>Панели и AirFlow X-Ray</summary>
+          <strong>Снять панели</strong>
+          <div class="covers">
+            <label><input type="checkbox" data-cover="left" /> Боковую</label>
+            <label><input type="checkbox" data-cover="front" /> Переднюю</label>
+            <label><input type="checkbox" data-cover="top" /> Верхнюю</label>
+          </div>
+          <small
+            >Снятие открывает поток и отключает герметичный режим. Скрытие и прозрачность ниже меняют только вид.</small
+          >
+          <div id="layer-switches"></div>
+          <button id="layers-reset">Показать все детали</button>
+        </details>
+        <table class="parts">
+          <tbody id="parts-table"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="2" class="total-label">Итого</td>
+              <td id="total-price" class="part-price"></td>
+            </tr>
+          </tfoot>
+        </table>
+
+        <div id="case-info">
+          <h3>О корпусе</h3>
+          <p id="case-desc"></p>
+          <p id="case-link-row" hidden>
+            <a id="case-link" href="#" target="_blank" rel="noopener">Карточка корпуса на buildcores.com →</a>
+          </p>
+        </div>
+      </aside>
+
+      <!-- Центр: 3D -->
+      <section id="viewport">
+        <div id="readout">
+          <label
+            >Нагрузка
+            <select id="workload" aria-label="Нагрузка"></select
+          ></label>
+          <div>
+            <span>CPU <b id="live-cpu">—</b></span
+            ><span>GPU <b id="live-gpu">—</b></span>
+          </div>
+          <small id="live-balance"></small>
+          <small id="pick-help">Нажмите на вентилятор в 3D</small>
+        </div>
+        <div id="heat-key" hidden>
+          <select id="heat-mode" aria-label="Режим анализа воздуха">
+            <option value="heat">Температуры</option>
+            <option value="flow">Застой и возврат</option>
+          </select>
+          <span id="heat-scale"><span id="heat-low"></span><i></i><span id="heat-high"></span></span>
+          <div id="heat-values"></div>
+          <div id="heat-info"></div>
+        </div>
+        <div id="controls-bar">
+          <button id="btn-flow">⏸ Пауза потока</button>
+          <button id="btn-rotate">⟳ Автовращение</button>
+          <label class="rpm-ctl">
+            Все вентиляторы
+            <input type="range" id="rpm" min="0.4" max="1.5" step="0.05" value="1" />
+            <span id="rpm-val">100%</span>
+          </label>
+        </div>
+        <div id="legend" aria-label="Цвет стрелок">
+          <b>Стрелки</b>
+          <span><i class="dot cold"></i> Вдув</span>
+          <span><i class="dot warm"></i> Выдув</span>
+          <span><i class="dot hot"></i> CPU / GPU</span><span class="axial-key">⊙ к вам &nbsp; ⊗ от вас</span>
+        </div>
+      </section>
+
+      <aside id="roadmap" aria-labelledby="roadmap-title" hidden>
+        <button class="dismiss" aria-label="Закрыть планы обновления">×</button>
+        <h2 id="roadmap-title">Планы обновления</h2>
+        <details class="critical">
+          <summary>
+            <small>Этап 1</small>
+            <span>Выполнено ✓</span>
+            <strong>Физика воздуха и температуры</strong>
+          </summary>
+          <p>
+            В разделе «Охлаждение» доступны температура комнаты и калибровка. Кнопка «Нагрев» показывает температуры,
+            застой и возврат воздуха. Пауза останавливает поток и вентиляторы.
+          </p>
+        </details>
+        <details class="done">
+          <summary>
+            <small>Этап 2</small>
+            <span>Выполнено ✓</span>
+            <strong>Вентиляторы и фильтры</strong>
+          </summary>
+          <p>
+            В «Охлаждении» доступны модели Noctua и Lian Li, фильтры и накопление пыли, кривые оборотов, Zero RPM и
+            отказ вентилятора. Для совместимых СЖО можно включить Push-Pull.
+          </p>
+        </details>
+        <details class="done">
+          <summary>
+            <small>Этап 3</small>
+            <span>Выполнено ✓</span>
+            <strong>3D-сборка и совместимость</strong>
+          </summary>
+          <p>
+            В «Сборке ПК» можно перемещать вентиляторы, устанавливать видеокарту вертикально, снимать панели и включать
+            X-Ray. Система проверяет зазоры, совместимость процессора и платы, разъёмы и мощность БП. В «Охлаждении»
+            доступны группы вентиляторов с общей кривой оборотов.
+          </p>
+        </details>
+        <details class="done">
+          <summary>
+            <small>Этап 4</small>
+            <span>Выполнено ✓</span>
+            <strong>Тесты и сравнение</strong>
+          </summary>
+          <p>
+            Во вкладке «Сравнение» запустите одиночный тест или AirFlow Battle. Доступны простой, игра, раздельный и
+            совместный стресс CPU и GPU, длительный прогрев и ручная мощность. На графиках отмечены пики температур и
+            время их достижения.
+          </p>
+        </details>
+        <details class="done">
+          <summary>
+            <small>Этап 5</small>
+            <span>Выполнено ✓</span>
+            <strong>Анализ и оптимизация</strong>
+          </summary>
+          <p>
+            В «Охлаждении» доступен отчёт о температурах, шуме, балансе потоков, застое и риске пыли. AirFlow Optimizer
+            подбирает размещение и обороты вентиляторов, а Silent Mode ищет тихие настройки с учётом температурных
+            пределов. Рекомендации можно сравнить, применить и отменить.
+          </p>
+        </details>
+        <details class="medium" open>
+          <summary>
+            <small>Этап 6 · 6 задач</small>
+            <span>Средний приоритет</span>
+            <strong>Профили, сборки и каталог</strong>
+          </summary>
+          <ul>
+            <li>Добавить регистрацию, авторизацию и публичные профили.</li>
+            <li>Добавить кнопку «Сохранить конфигурацию» в конструктор.</li>
+            <li>Публиковать сборки в общей галерее, делиться ссылками и создавать редактируемые копии чужих сборок.</li>
+            <li>Добавить комментарии и оценки сборок.</li>
+            <li>Сохранять избранные комплектующие и вручную вводить характеристики деталей, которых нет в каталоге.</li>
+            <li>Показывать историю цен и подбирать комплектующие под заданный бюджет.</li>
+          </ul>
+        </details>
+        <details class="medium">
+          <summary>
+            <small>Этап 7 · 4 задачи</small>
+            <span>Средний приоритет</span>
+            <strong>Внешний вид и фоторежим</strong>
+          </summary>
+          <ul>
+            <li>Выбирать цвет корпуса и комплектующих.</li>
+            <li>Настраивать и отключать подсветку RGB и ARGB.</li>
+            <li>Показывать кабели питания и планировать их укладку.</li>
+            <li>Добавить фоторежим с выбором освещения и фона.</li>
+          </ul>
+        </details>
+        <details class="future">
+          <summary>
+            <small>Этап 8 · 3 задачи</small>
+            <span>Перспективный приоритет</span>
+            <strong>Помещение и расширенные режимы</strong>
+          </summary>
+          <ul>
+            <li>Моделировать движение воздуха снаружи корпуса и влияние стен, стола и тесных ниш (Room Simulation).</li>
+            <li>Добавить конструктор собственного контура жидкостного охлаждения (Custom Loop).</li>
+            <li>
+              Подключать датчики реального ПК через локальное приложение для просмотра показаний в реальном времени
+              (Real PC Sync).
+            </li>
+          </ul>
+        </details>
+      </aside>
+
+      <aside id="library" hidden>
+        <button class="dismiss" aria-label="Закрыть сравнение">×</button>
+        <button id="open-tests">Тесты и сравнение · AirFlow Battle</button>
+        <h2>Мои сборки</h2>
+        <form id="save-form">
+          <input id="build-name" maxlength="42" placeholder="Название сборки" aria-label="Название сборки" /><button>
+            Сохранить
+          </button>
+        </form>
+        <p id="library-message" role="status">Сборки хранятся в этом браузере.</p>
+        <div id="saved-list"></div>
+        <h2>Сравнение</h2>
+        <div id="comparison"></div>
+      </aside>
+
+      <!-- Правая панель: температуры -->
+      <aside id="telemetry" hidden>
+        <button class="dismiss" aria-label="Закрыть охлаждение">×</button>
+        <button id="open-analysis">Анализ и оптимизация</button>
+        <section id="room-settings">
+          <label for="room-temp">Температура комнаты <output id="room-value" for="room-temp">24 °C</output></label>
+          <input type="range" min="5" max="45" step="0.5" value="24" id="room-temp" />
+          <small>Сейчас → прогноз при текущем потоке</small>
+          <div id="thermal-forecast"></div>
+        </section>
+        <details id="calibration">
+          <summary>Калибровка температур <small id="cal-state"></small></summary>
+          <div id="cal-body">
+            <strong id="cal-context"></strong>
+            <div id="cal-model"></div>
+            <p>
+              Введите средние показания после прогрева ПК при выбранной нагрузке. Достаточно одного чипа. Поправки
+              учитывают разницу температур в комнате и применяются к прогнозу для выбранной температуры комнаты.
+            </p>
+            <form id="cal-form">
+              <label>При замере, °C<input name="ambient" type="number" step="any" min="-10" max="55" required /></label>
+              <label>CPU, °C<input name="cpu" type="number" step="any" min="-10" max="130" /></label>
+              <label>GPU, °C<input name="gpu" type="number" step="any" min="-10" max="130" /></label>
+              <button type="submit">Добавить замер</button>
+            </form>
+            <div class="cal-actions">
+              <button id="cal-import">Импорт CSV / HML</button>
+              <button id="cal-export">Шаблон CSV</button>
+              <input id="cal-file" type="file" accept=".csv,.hml,text/csv" hidden />
+            </div>
+            <small
+              >Для HWiNFO (.csv) и MSI Afterburner (.hml) укажите температуру комнаты. Загрузите запись одной нагрузки
+              после прогрева. Сохранится один замер по медиане каждого датчика. До 25 МБ.</small
+            >
+            <small>Для ручных замеров используйте шаблон CSV со столбцами ambient, cpu, gpu в °C.</small>
+            <p id="cal-message" role="status"></p>
+            <label><input id="cal-enabled" type="checkbox" checked /> Применять медианную поправку</label>
+            <small
+              >Замеры хранятся в этом браузере отдельно для каждой сборки, нагрузки и настройки вентиляторов.</small
+            >
+            <div id="cal-history"></div>
+          </div>
+        </details>
+        <h2>Вентиляторы</h2>
+        <small class="fan-help">Расчётный расход вентиляторов на панелях, включая СЖО</small>
+        <div class="air-totals">
+          <span>Вдув <b id="cfm">—</b></span
+          ><span>Выдув <b id="exhaust-cfm">—</b></span>
+        </div>
+        <div id="cooling-summary">
+          <label><input id="sealed" type="checkbox" /> Герметичный корпус без воздухообмена</label>
+          <button id="no-extras" style="grid-column: 1/-1">Убрать корпусные вентиляторы</button>
+          <small>Кулеры CPU, GPU и СЖО останутся. При закрытых решётках воздух циркулирует внутри.</small>
+          <div id="balance"></div>
+          <div id="noise"></div>
+          <label><input id="automatic" type="checkbox" /> Автообороты по температуре</label>
+          <small>40% при 35 °C → 150% при 90 °C по самому горячему чипу</small>
+          <button id="balance-fans">Сбалансировать поток</button>
+          <button id="undo-fans" hidden>Отменить</button>
+          <small id="advice" aria-live="polite"></small>
+        </div>
+        <p class="fan-help">
+          Кнопка с номером включает вентилятор. Справа указаны об/мин с учётом общего множителя. Нумерация снизу вверх
+          или от задней стенки к передней.
+        </p>
+        <div id="vent-controls"></div>
+        <p class="fan-help">
+          Кривые задают долю максимальных оборотов независимо от общего ползунка. Между порогами скорость меняется
+          линейно. Для Reverse Blade направление указано по потоку.
+        </p>
+        <div id="fan-config-host"></div>
+        <div id="internal-fans"></div>
+        <h2>Температуры</h2>
+        <div id="temps"></div>
+
+        <div class="stat"><span>Тепловыделение</span><b id="heatload">—</b></div>
+        <div class="stat"><span>Требуемая мощность БП</span><b id="psu-need">—</b></div>
+        <div id="warn-box"></div>
+        <p class="hint">
+          Каталог и фото —
+          <a href="https://www.buildcores.com/products" target="_blank" rel="noopener">buildcores.com</a>, цены —
+          розница США в $. Температуры расчётные. Поправки по датчикам можно настроить в разделе «Калибровка
+          температур».
+        </p>
+      </aside>
+    </main>
+
+    <dialog id="bench" aria-labelledby="test-heading">
+      <div class="test-head">
+        <h2 id="test-heading">AirFlow Battle</h2>
+        <button id="test-exit" aria-label="Закрыть тесты">×</button>
+      </div>
+      <form id="test-form">
+        <fieldset id="test-options">
+          <label>Сборка A<select id="test-a"></select></label>
+          <label>Сборка B<select id="test-b"></select></label>
+          <label
+            >Нагрузка<select id="test-load">
+              <option value="idle">Простой</option>
+              <option value="game" selected>Игра</option>
+              <option value="cpu">Стресс CPU</option>
+              <option value="gpu">Стресс GPU</option>
+              <option value="stress">Стресс CPU + GPU</option>
+              <option value="soak">Прогрев 30 мин</option>
+              <option value="custom">Задать мощность</option>
+            </select></label
+          >
+          <label>Комната, °C<input id="test-room" type="number" min="5" max="45" step="0.5" required /></label>
+          <label>Время, с<input id="test-duration" type="number" min="1" max="3600" value="60" required /></label>
+          <label hidden>CPU, Вт<input id="test-cpu" type="number" min="0" max="1000" value="100" required /></label>
+          <label hidden>GPU, Вт<input id="test-gpu" type="number" min="0" max="1500" value="250" required /></label>
+        </fieldset>
+        <div class="test-actions">
+          <button id="test-run">Запустить</button><button type="button" id="test-pause" disabled>Пауза</button
+          ><button type="button" id="test-stop" disabled>Завершить</button>
+          <label
+            >Скорость
+            <select id="test-speed">
+              <option value="1">1×</option>
+              <option value="4">до 4×</option>
+              <option value="16">до 16×</option>
+            </select></label
+          >
+          <output id="test-time"></output>
+        </div>
+      </form>
+      <p id="test-info" role="status"></p>
+      <p id="test-diff"></p>
+      <div id="test-scenes"></div>
+      <small
+        >Расчёт без индивидуальной калибровки. Каждый запуск начинается с температуры комнаты. Профили задают долю
+        мощности каждой детали, ручной режим задаёт ватты напрямую. Без дискретной видеокарты нагрузка GPU
+        пропускается.</small
+      >
+    </dialog>
+    <dialog id="analysis" aria-labelledby="analysis-heading">
+      <div class="test-head">
+        <h2 id="analysis-heading">Анализ охлаждения</h2>
+        <button id="close-analysis" aria-label="Закрыть анализ">×</button>
+      </div>
+      <p id="analysis-context"></p>
+      <div id="cooling-report"></div>
+      <small
+        >Шум панельных вентиляторов и СЖО. Баланс по разнице вдува и выдува. Зона застоя — связная область слабого
+        потока длительностью от 2 с. Риск пыли зависит от доли притока без фильтра.</small
+      >
+      <form id="optimizer">
+        <label
+          >Цель<select id="opt-mode">
+            <option value="cool">AirFlow Optimizer · охлаждение</option>
+            <option value="quiet">Silent Mode · тишина</option>
+          </select></label
+        >
+        <label hidden>CPU до, °C<input id="limit-cpu" type="number" min="5" max="120" value="80" required /></label>
+        <label hidden>GPU до, °C<input id="limit-gpu" type="number" min="5" max="120" value="83" required /></label>
+        <button id="opt-run">Подобрать</button>
+      </form>
+      <p id="opt-status" role="status"></p>
+      <div id="opt-result"></div>
+      <div class="test-actions">
+        <button hidden id="opt-apply">Применить к сборке</button><button hidden id="opt-undo">Вернуть настройки</button>
+      </div>
+      <small
+        >Поиск по доступным креплениям с текущими моделями и размерами. Зоны с кривыми, хабами или отказами сохраняются.
+        Прогноз по 2,5 с расчёта потока без калибровки, при текущей нагрузке. Проверьте температуры длительным тестом в
+        «Сравнении».</small
+      >
+    </dialog>
+  </body>
+</html>
