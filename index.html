@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-BicYt2LL.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DsuPCPc7.css">
+    <script type="module" crossorigin src="./assets/index-BRX_pxg6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D0xiZ2zp.css">
   </head>
   <body>
     <header>
@@ -168,10 +168,21 @@
           <button id="btn-rotate">⟳ Автовращение</button>
           <button id="move-fans" aria-pressed="false" title="Добавлять и перетаскивать вентиляторы в 3D">Вентиляторы 3D</button>
           <div id="mount-tools" hidden>
+            <div class="mount-head">
+              <strong id="mount-title">Новый вентилятор</strong>
+              <button id="mount-new" hidden>＋ Добавить</button>
+              <button aria-pressed="false" data-cool="fans">Поток</button>
+              <button aria-pressed="false" data-cool="parts">СЖО и чипы</button>
+            </div>
             <div class="mount-options">
               <label>Размер<select id="mount-size"><option value="120">120 мм</option><option value="140">140 мм</option></select></label>
               <label>Модель<select id="mount-model"></select></label>
               <label>Направление<select id="mount-role"><option value="auto">По зоне</option><option value="intake">Вдув</option><option value="exhaust">Выдув</option></select></label>
+            </div>
+            <div id="mount-speed" hidden>
+              <button id="mount-power" aria-label="Питание вентилятора"></button>
+              <input id="mount-rpm" aria-label="Базовые обороты вентилятора" type="range" min="0" step="1" />
+              <output id="mount-value" for="mount-rpm"></output>
             </div>
             <span id="mount-help" role="status"></span>
           </div>
@@ -335,7 +346,7 @@
             <span>Выполнено ✓</span>
             <strong>Установка и перемещение вентиляторов в 3D</strong>
           </summary>
-          <p>Нажмите «Вентиляторы 3D» на нижней панели. Выберите размер, модель и направление, затем нажмите «+». Для переноса перетащите вентилятор, для удаления нажмите на него и подтвердите снятие.</p>
+          <p>Нажмите «Вентиляторы 3D» на нижней панели. Выберите размер, модель и направление, затем нажмите «+». Для переноса перетащите вентилятор, для настройки выберите его в 3D. Обороты, модель и направление меняются внизу. Красный крестик по центру снимает корпусной вентилятор после подтверждения.</p>
         </details>
         <details data-stage="1" class="done">
           <summary>
@@ -439,11 +450,10 @@
         <button class="dismiss" aria-label="Закрыть охлаждение">×</button>
         <h2>Охлаждение</h2>
         <div class="cool-tabs">
-          <button data-cool="fans" aria-pressed="true">Поток</button
-          ><button data-cool="parts" aria-pressed="false">СЖО и чипы</button
-          ><button data-cool="temp" aria-pressed="false">Датчики</button>
+          <button data-cool="temp" aria-pressed="true">Датчики</button>
+          <button id="open-mounts">Вентиляторы 3D ↗</button>
         </div>
-        <section id="cool-temp" hidden>
+        <section id="cool-temp">
           <button id="open-analysis">Анализ и оптимизация</button>
           <section id="room-settings">
             <label for="room-temp">Температура комнаты <output id="room-value" for="room-temp">24 °C</output></label>
@@ -539,7 +549,7 @@
             температур».
           </p>
         </section>
-        <section id="cool-fans">
+        <section id="cool-fans" hidden>
           <div class="air-totals">
             <span>Вдув <b id="cfm">—</b></span
             ><span>Выдув <b id="exhaust-cfm">—</b></span>
