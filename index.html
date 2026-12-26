@@ -8,10 +8,10 @@
       content="Соберите ПК в 3D, настройте вентиляторы и сравните воздушные потоки и температуры комплектующих в AirFlow Lab."
     />
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-C-Zg1Nn0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-p5I-ELwi.css">
+    <script type="module" crossorigin src="./assets/index-CQBn7zdj.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dlxhhel8.css">
   </head>
   <body>
     <header>
@@ -66,7 +66,7 @@
         >Ракурс
       </button>
     </div>
-    <div id="drop-targets" aria-hidden="true"></div>
+    <div id="drop-targets" role="group" aria-label="Свободные крепления"></div>
     <main>
       <!-- Левая панель: сборка в стиле таблицы -->
       <aside id="builder" hidden>
@@ -76,8 +76,6 @@
           <summary>Монтаж и совместимость</summary>
           <label><input id="gpu-vertical" type="checkbox" /> Вертикальная видеокарта</label>
           <button id="open-radiator">Настроить СЖО</button>
-          <label><input id="move-fans" type="checkbox" /> Перетаскивать вентиляторы в 3D</label>
-          <small>Цели «+» доступны для одинаковых размеров и моделей. Для выхода снимите галочку.</small>
           <details id="fit-details">
             <summary id="fit-count">Проверка сборки</summary>
             <ul id="fit-results"></ul>
@@ -168,6 +166,8 @@
         <div id="controls-bar">
           <button id="btn-flow">⏸ Пауза потока</button>
           <button id="btn-rotate">⟳ Автовращение</button>
+          <button id="move-fans" aria-pressed="false" title="Добавлять и перетаскивать вентиляторы в 3D">Вентиляторы 3D</button>
+          <span id="mount-help" role="status" hidden></span>
           <label class="rpm-ctl">
             Все вентиляторы
             <input type="range" id="rpm" min="0.4" max="1.5" step="0.05" value="1" />
@@ -210,18 +210,8 @@
       <aside id="roadmap" aria-labelledby="roadmap-title" hidden>
         <button class="dismiss" aria-label="Закрыть планы обновления">×</button>
         <h2 id="roadmap-title">Планы обновления</h2>
-        <h3>В планах <span>30 задач</span></h3>
-        <details data-stage="16" class="high" open>
-          <summary>
-            <small>Этап 16 · 1 задача</small>
-            <span>Высокий приоритет</span>
-            <strong>Установка и перемещение вентиляторов в 3D</strong>
-          </summary>
-          <ul>
-            <li>Перенести кнопку «Перетаскивать вентиляторы в 3D» на нижнюю панель. В этом режиме разрешить добавлять вентиляторы прямо в выбранные места крепления в корпусе.</li>
-          </ul>
-        </details>
-        <details data-stage="6" class="high">
+        <h3>В планах <span>29 задач</span></h3>
+        <details data-stage="6" class="high" open>
           <summary>
             <small>Этап 6 · 7 задач</small>
             <span>Высокий приоритет</span>
@@ -331,7 +321,15 @@
             <li>Менять время суток и освещение комнаты, чтобы оценить вид рабочего места днём и ночью.</li>
           </ul>
         </details>
-        <h3 class="completed-title">Выполнено <span>7 из 15 этапов</span></h3>
+        <h3 class="completed-title">Выполнено <span>8 из 16 этапов</span></h3>
+        <details data-stage="16" class="done">
+          <summary>
+            <small>Этап 16</small>
+            <span>Выполнено ✓</span>
+            <strong>Установка и перемещение вентиляторов в 3D</strong>
+          </summary>
+          <p>Нажмите «Вентиляторы 3D» на нижней панели. Нажмите «+» для установки или перетащите вентилятор на свободное крепление. Размер и модель задаются в разделе «Охлаждение».</p>
+        </details>
         <details data-stage="1" class="done">
           <summary>
             <small>Этап 1</small>
@@ -614,7 +612,7 @@
       </aside>
     </main>
     <footer class="site-credit">powered by gasay.technology</footer>
-
+
     <dialog id="bench" aria-labelledby="test-heading">
       <div class="test-head">
         <h2 id="test-heading">AirFlow Battle</h2>
