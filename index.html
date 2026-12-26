@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-eV0h0PjD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DKHk3Yza.css">
+    <script type="module" crossorigin src="./assets/index-Dwd12Son.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CCgv3vaH.css">
   </head>
   <body>
     <header>
@@ -27,6 +27,15 @@
       <button data-panel="library">Сравнение</button>
       <button data-panel="roadmap" aria-controls="roadmap" aria-expanded="false" aria-label="Планы обновления">
         Планы<span> обновления</span>
+      </button>
+      <button
+        data-panel="suggest"
+        title="Добавить свои комплектующие"
+        aria-controls="suggest"
+        aria-expanded="false"
+        aria-label="Добавить свои комплектующие"
+      >
+        + <span>Добавить свои комплектующие</span>
       </button>
     </div>
     <div id="tools" aria-label="Инструменты сцены">
@@ -173,6 +182,27 @@
         </div>
       </section>
 
+      <aside id="suggest" hidden aria-labelledby="suggest-title">
+        <button class="dismiss" aria-label="Закрыть форму">×</button>
+        <h2 id="suggest-title">Добавить свои комплектующие</h2>
+        <p>Предложите модели для каталога. Укажите производителя и точное название каждой модели.</p>
+        <form id="suggest-form">
+          <div id="suggest-list"></div>
+          <button type="button" id="suggest-more">+ Ещё комплектующее</button>
+          <p id="suggest-status" role="status"></p>
+          <button type="submit">Подготовить заявку</button>
+        </form>
+        <section id="suggest-review" hidden>
+          <pre></pre>
+          <button id="suggest-copy">Скопировать список</button>
+          <a target="_blank" rel="noopener noreferrer">Открыть заявку на GitHub ↗</a>
+        </section>
+        <p>
+          Черновик хранится в этом браузере. Для отправки войдите в GitHub и подтвердите создание публичной заявки. Не
+          указывайте личные данные. Модели попадут в каталог после проверки.
+        </p>
+        <button id="suggest-clear">Очистить черновик</button>
+      </aside>
       <aside id="roadmap" aria-labelledby="roadmap-title" hidden>
         <button class="dismiss" aria-label="Закрыть планы обновления">×</button>
         <h2 id="roadmap-title">Планы обновления</h2>
