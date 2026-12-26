@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-Cbw63gq6.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DYHt9nI2.css">
+    <script type="module" crossorigin src="./assets/index-C-Zg1Nn0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-p5I-ELwi.css">
   </head>
   <body>
     <header>
@@ -530,6 +530,11 @@
             ><span>Выдув <b id="exhaust-cfm">—</b></span>
           </div>
           <div id="cooling-summary">
+            <label><input id="exterior-flow" type="checkbox" checked /> Показывать поток снаружи</label>
+            <small
+              >Голубые следы показывают приток, оранжевые — выход воздуха через открытые решётки. Снаружи показано
+              продолжение потока у стенки.</small
+            >
             <label><input id="sealed" type="checkbox" /> Герметичный корпус без воздухообмена</label>
             <button id="no-extras" style="grid-column: 1/-1">Убрать корпусные вентиляторы</button>
             <small>Кулеры CPU, GPU и СЖО останутся. При закрытых решётках воздух циркулирует внутри.</small>
