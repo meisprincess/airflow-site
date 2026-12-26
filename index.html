@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-DUKNOIFC.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bv0ZHAsY.css">
+    <script type="module" crossorigin src="./assets/index-D_CpE_0w.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CZfOzGYX.css">
   </head>
   <body>
     <header>
@@ -180,6 +180,20 @@
               <button id="aio-bank">Вентиляторы СЖО</button>
               <button data-cool="aio" aria-pressed="false">СЖО</button>
             </div>
+            <div id="batch-tools" hidden>
+              <div class="batch-options">
+                <label>Размер<select id="batch-size"></select></label>
+                <label>Модель<select id="batch-model"></select></label>
+                <label>Направление<select id="batch-role"></select></label>
+                <label>Об/мин<input id="batch-rpm" type="number" min="0" max="4000" placeholder="Без изм." /></label>
+              </div>
+              <div class="mount-head">
+                <button id="batch-apply">Применить</button>
+                <button id="batch-auto" hidden>По кривой</button>
+                <button id="batch-group">＋ Группа</button>
+                <button id="batch-remove">Удалить</button>
+              </div>
+            </div>
             <div class="mount-options">
               <label>Размер<select id="mount-size"><option value="120">120 мм</option><option value="140">140 мм</option></select></label>
               <label>Модель<select id="mount-model"></select></label>
@@ -190,6 +204,7 @@
               <input id="mount-rpm" aria-label="Базовые обороты вентилятора" type="range" min="0" step="1" />
               <output id="mount-value" for="mount-rpm"></output>
             </div>
+            <div class="mount-head" id="quick-add" hidden></div>
             <span id="mount-help" role="status"></span>
           </div>
           <label class="rpm-ctl">
