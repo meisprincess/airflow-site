@@ -3,12 +3,15 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Соберите ПК в 3D, настройте вентиляторы и сравните воздушные потоки и температуры комплектующих в AirFlow Lab." />
+    <meta
+      name="description"
+      content="Соберите ПК в 3D, настройте вентиляторы и сравните воздушные потоки и температуры комплектующих в AirFlow Lab."
+    />
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-ByTx0vqE.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DzavoTAf.css">
+    <script type="module" crossorigin src="./assets/index-C87ZZwSs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CgQEuKZH.css">
   </head>
   <body>
     <header>
@@ -240,20 +243,16 @@
             <li>Добавить фоторежим с выбором освещения и фона.</li>
           </ul>
         </details>
-        <details class="future">
+        <details class="done">
           <summary>
-            <small>Этап 8 · 3 задачи</small>
-            <span>Перспективный приоритет</span>
+            <small>Этап 8</small>
+            <span>Выполнено ✓</span>
             <strong>Помещение и расширенные режимы</strong>
           </summary>
-          <ul>
-            <li>Моделировать движение воздуха снаружи корпуса и влияние стен, стола и тесных ниш (Room Simulation).</li>
-            <li>Добавить конструктор собственного контура жидкостного охлаждения (Custom Loop).</li>
-            <li>
-              Подключать датчики реального ПК через локальное приложение для просмотра показаний в реальном времени
-              (Real PC Sync).
-            </li>
-          </ul>
+          <p>
+            В «Охлаждении» настройте стол, стены и нишу в Room Simulation, соберите контур CPU и GPU в Custom Loop или
+            подключите журнал локальных датчиков в Real PC Sync.
+          </p>
         </details>
       </aside>
 
@@ -282,6 +281,69 @@
           <small>Сейчас → прогноз при текущем потоке</small>
           <div id="thermal-forecast"></div>
         </section>
+        <details class="advanced" id="room-panel">
+          <summary>Помещение · Room Simulation</summary>
+          <label><input id="room-enabled" type="checkbox" /> Показать стол и стену</label>
+          <section id="room-inputs" hidden>
+            <label>До задней стены, см<input type="number" id="room-rear" min="1" max="60" value="12" /></label>
+            <label
+              >До стола снизу, см<input type="number" id="room-base" min="0.5" max="15" step="0.5" value="2"
+            /></label>
+            <label><input type="checkbox" id="room-niche" /> Установить в нишу</label>
+            <div id="room-niche-gaps" hidden>
+              <label>Зазор сверху, см<input type="number" id="room-top" min="1" max="40" value="8" /></label>
+              <label>С каждой стороны, см<input type="number" id="room-side" min="1" max="40" value="5" /></label>
+            </div>
+            <output id="room-data"></output>
+            <small
+              >Зазоры меняют сопротивление у решёток. Возврат тёплого воздуха рассчитан для общего объёма вокруг
+              корпуса.</small
+            >
+          </section>
+        </details>
+        <details class="advanced" id="loop-panel">
+          <summary>Жидкостный контур · Custom Loop</summary>
+          <small id="loop-tip"></small>
+          <label><input type="checkbox" id="loop-enabled" /> Собрать контур с блоком CPU</label>
+          <section hidden id="loop-inputs">
+            <label><input type="checkbox" id="loop-gpu" /> Водоблок GPU вместо вентиляторов</label>
+            <label
+              >Первый блок<select id="loop-first">
+                <option value="cpu">CPU</option>
+                <option value="gpu">GPU</option>
+              </select></label
+            >
+            <label
+              >Расход помпы, л/ч<input id="loop-flow" type="number" min="20" max="600" step="10" value="120"
+            /></label>
+            <label
+              >Объём жидкости, мл<input id="loop-volume" type="number" min="100" max="1000" step="50" value="250"
+            /></label>
+            <label>Цвет жидкости<input type="color" id="loop-color" value="#36dfed" /></label>
+            <output id="loop-route"></output><output id="loop-data"></output>
+            <small>Трасса трубок схематична. Проверьте зазоры, фитинги и совместимость водоблоков перед сборкой.</small>
+          </section>
+        </details>
+        <details class="advanced" id="sync-panel">
+          <summary>Датчики ПК · Real PC Sync</summary>
+          <small
+            >В Chrome или Edge выберите обновляемый журнал HWiNFO (.csv), MSI Afterburner (.hml) или live.json. Чтение
+            раз в 2 с только на этом устройстве. Показания отделены от расчёта.</small
+          >
+          <button id="sync-start">Выбрать файл датчиков</button>
+          <button id="sync-stop" disabled>Отключить</button>
+          <output id="sync-status" role="status">Отключено</output>
+          <output id="sync-readout"></output>
+          <details>
+            <summary>Локальное приложение для Windows</summary>
+            <small
+              >Скачайте и запустите скрипт PowerShell. Он пишет загрузку CPU, доступные температуры Libre Hardware
+              Monitor и NVIDIA в %LOCALAPPDATA%\AirFlowLab\live.json. Выберите этот файл выше. Для остановки записи
+              нажмите Ctrl+C в PowerShell.</small
+            >
+            <button id="sync-download">Скачать AirFlow-Sensors.ps1</button>
+          </details>
+        </details>
         <details id="calibration">
           <summary>Калибровка температур <small id="cal-state"></small></summary>
           <div id="cal-body">
