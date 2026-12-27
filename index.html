@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-C5sW8J4-.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-D1YC1I-T.css">
+    <script type="module" crossorigin src="./assets/index-DIBXUDyH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BH-R7Nv5.css">
   </head>
   <body>
     <header>
@@ -22,25 +22,19 @@
     </header>
 
     <div id="modes">
-      <button data-panel="telemetry">Вентиляторы</button>
       <button data-panel="builder">Сборка</button>
+      <button data-panel="telemetry">Вентиляторы</button>
       <button data-panel="simulations">Симуляции</button>
-      <button data-panel="library">Сравнение</button>
-      <button
-        data-panel="suggest"
-        title="Добавить свои комплектующие"
-        aria-controls="suggest"
-        aria-expanded="false"
-        aria-label="Добавить свои комплектующие"
-      >
-        + Добавить<span> свои комплектующие</span>
-      </button>
     </div>
     <div id="drop-targets" role="group" aria-label="Свободные крепления"></div>
     <main>
       <aside id="builder" hidden>
         <button class="dismiss" aria-label="Закрыть сборку">×</button>
         <h2>Сборка</h2>
+        <div class="build-actions">
+          <button data-panel="library" aria-controls="library" title="Сохранить или сравнить сборки">Мои сборки</button>
+          <button data-panel="suggest" aria-controls="suggest">+ Добавить комплектующие</button>
+        </div>
         <table class="parts">
           <tbody id="parts-table"></tbody>
           <tfoot>
@@ -161,21 +155,7 @@
               <span>CPU <b id="live-cpu">—</b></span
               ><span>GPU <b id="live-gpu">—</b></span>
             </div>
-            <div class="comparison-heading">
-              <strong>До / после</strong>
-              <button id="capture-baseline" type="button">Сохранить «до»</button>
-            </div>
-            <table id="quick-comparison" hidden>
-              <thead>
-                <tr>
-                  <th scope="col">Расчёт</th>
-                  <th scope="col">До</th>
-                  <th scope="col">После</th>
-                  <th scope="col">Разница</th>
-                </tr>
-              </thead>
-              <tbody id="quick-comparison-rows"></tbody>
-            </table>
+            <label for="workload">Нагрузка <select id="workload"></select></label>
           </div>
         </div>
         <div id="scene-dock">
@@ -525,7 +505,7 @@
       </aside>
 
       <aside id="library" aria-labelledby="library-title" hidden>
-        <button class="dismiss" aria-label="Закрыть сравнение">×</button>
+        <button class="dismiss" aria-label="Закрыть мои сборки">×</button>
         <h2 id="library-title">Мои сборки</h2>
         <form id="save-form">
           <input id="build-name" maxlength="42" placeholder="Название сборки" aria-label="Название сборки" /><button>
@@ -542,10 +522,6 @@
         <button class="dismiss" aria-label="Закрыть симуляции">×</button>
         <h2 id="simulation-heading">Симуляции</h2>
         <section id="cool-temp">
-          <label for="workload"
-            >Нагрузка
-            <select id="workload"></select
-          ></label>
           <div class="simulation-actions">
             <button id="thermal" aria-pressed="false" title="Температуры, вихри, давление и источники воздуха">
               Карты потока
@@ -852,7 +828,7 @@
       <small
         >Поиск по доступным креплениям с текущими моделями и размерами. Зоны с кривыми, хабами или отказами сохраняются.
         Прогноз по 2,5 с расчёта потока без калибровки, при текущей нагрузке. Проверьте температуры длительным тестом в
-        «Сравнении».</small
+        «Симуляциях».</small
       >
     </dialog>
   </body>
