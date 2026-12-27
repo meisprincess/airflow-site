@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-_VlXUFxY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dp1irQUT.css">
+    <script type="module" crossorigin src="./assets/index-B2GBbXzl.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dv9VJhHn.css">
   </head>
   <body>
     <header>
@@ -53,7 +53,7 @@
         <svg viewBox="0 0 24 24"><path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M2 16h11a3 3 0 1 1-3 3" /></svg
         >Поток
       </button>
-      <button id="thermal" aria-pressed="false" title="Температуры, вихри и давление">
+      <button id="thermal" aria-pressed="false" title="Температуры, вихри, давление и источники воздуха">
         <svg viewBox="0 0 24 24">
           <path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M12 8v10" />
           <circle cx="12" cy="18" r="1" /></svg
@@ -139,6 +139,7 @@
             <option value="vortex">Завихрения</option>
             <option value="pressure">Давление</option>
             <option value="flow">Застой и возврат</option>
+            <option value="origins">Источники и пути воздуха</option>
           </select>
           <select hidden id="surface-part" aria-label="Деталь для тепловой карты">
             <option value="">Все детали</option>
@@ -251,20 +252,8 @@
       <aside id="roadmap" aria-labelledby="roadmap-title" hidden>
         <button class="dismiss" aria-label="Закрыть планы обновления">×</button>
         <h2 id="roadmap-title">Планы обновления</h2>
-        <h3>В планах <span>6 этапов · 18 задач</span></h3>
-        <details data-stage="17" class="high" open>
-          <summary>
-            <small>Этап 17 · 3 задачи</small>
-            <span>Высокий приоритет</span>
-            <strong>Точность моделей видеокарт</strong>
-          </summary>
-          <ul>
-            <li>Помечать источник геометрии каждой карты — фотография, чертёж или оценка по серии.</li>
-            <li>Добавить выбор ревизии карты, если у одной модели встречаются разные задние пластины.</li>
-            <li>Разрешить обвести окно продува на фото своей карты и проверить его положение в 3D.</li>
-          </ul>
-        </details>
-        <details data-stage="18" class="high">
+        <h3>В планах <span>3 этапа · 9 задач</span></h3>
+        <details data-stage="18" class="high" open>
           <summary>
             <small>Этап 18 · 3 задачи</small>
             <span>Высокий приоритет</span>
@@ -274,18 +263,6 @@
             <li>Провести пользователя через контрольный замер в простое и под нагрузкой при заданной температуре комнаты.</li>
             <li>Наложить график симуляции на второй журнал датчиков, который не использовался для калибровки.</li>
             <li>Показать среднюю и максимальную ошибку в °C и отметить режимы, для которых данных мало.</li>
-          </ul>
-        </details>
-        <details data-stage="19" class="medium">
-          <summary>
-            <small>Этап 19 · 3 задачи</small>
-            <span>Средний приоритет</span>
-            <strong>Откуда приходит воздух</strong>
-          </summary>
-          <ul>
-            <li>Раскрасить частицы по месту входа в корпус и показать, какая доля потока каждого вентилятора достигает CPU и GPU.</li>
-            <li>По клику на радиатор показать пути воздуха от входных решёток до выхода из корпуса.</li>
-            <li>Раздельно измерять возврат горячего воздуха внутри корпуса и повторный забор снаружи.</li>
           </ul>
         </details>
         <details data-stage="20" class="medium">
@@ -300,18 +277,6 @@
             <li>Подготовить таблицу точек кривой для ручного переноса в BIOS с учётом числа точек и доступных датчиков.</li>
           </ul>
         </details>
-        <details data-stage="21" class="medium">
-          <summary>
-            <small>Этап 21 · 3 задачи</small>
-            <span>Средний приоритет</span>
-            <strong>Зазоры и прокладка кабелей</strong>
-          </summary>
-          <ul>
-            <li>Измерять расстояние между любыми двумя точками сборки в миллиметрах.</li>
-            <li>Проложить кабель питания видеокарты до БП и проверить, закроется ли боковая панель с учётом изгиба у разъёма.</li>
-            <li>Показать, как пучки кабелей и шланги перекрывают воздухозаборники, и сравнить два маршрута.</li>
-          </ul>
-        </details>
         <details data-stage="22" class="low">
           <summary>
             <small>Этап 22 · 3 задачи</small>
@@ -324,7 +289,34 @@
             <li>Выгружать отчёт с ракурсами сборки, графиками и версией расчётной модели для повторного теста.</li>
           </ul>
         </details>
-        <h3 class="completed-title">Выполнено <span>8 этапов · 2 задачи</span></h3>
+        <h3 class="completed-title">Выполнено <span>11 этапов · 2 задачи</span></h3>
+        <details data-stage="17" class="done">
+          <summary>
+            <small>Этап 17</small>
+            <span>Выполнено ✓</span>
+            <strong>Точность моделей видеокарт</strong>
+          </summary>
+          <p>В «Сборке ПК» откройте редактор задней пластины. Проверьте источник геометрии и выберите ревизию или разметьте окно на своём фото. После применения проверьте продув в 3D.</p>
+          <button type="button" class="roadmap-link" id="open-gpu-editor">Открыть редактор видеокарты →</button>
+        </details>
+        <details data-stage="19" class="done">
+          <summary>
+            <small>Этап 19</small>
+            <span>Выполнено ✓</span>
+            <strong>Откуда приходит воздух</strong>
+          </summary>
+          <p>В меню «Нагрев» выберите «Источники и пути воздуха». Цвет указывает место входа. Выберите радиатор для просмотра путей и сравните возврат воздуха внутри корпуса с повторным забором снаружи.</p>
+          <button type="button" class="roadmap-link" id="open-origins">Показать источники воздуха →</button>
+        </details>
+        <details data-stage="21" class="done">
+          <summary>
+            <small>Этап 21</small>
+            <span>Выполнено ✓</span>
+            <strong>Зазоры и прокладка кабелей</strong>
+          </summary>
+          <p>В «Сборке ПК» измерьте расстояние между двумя точками, проверьте запас места для изгиба кабеля у видеокарты и сравните перекрытие вентиляторов на двух маршрутах.</p>
+          <button type="button" class="roadmap-link" id="open-cable-tools">Открыть измерения и кабели →</button>
+        </details>
         <details data-stage="16" class="done">
           <summary>
             <small>Этап 16</small>
