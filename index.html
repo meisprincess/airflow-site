@@ -8,10 +8,10 @@
       content="Соберите ПК в 3D, настройте вентиляторы и сравните воздушные потоки и температуры комплектующих в AirFlow Lab."
     />
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-pi8BJfFB.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-fgapjjjh.css">
+    <script type="module" crossorigin src="./assets/index-CS3GrXUb.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-6ZDdFXRL.css">
   </head>
   <body>
     <header>
@@ -35,10 +35,18 @@
       >
         + Добавить<span> свои комплектующие</span>
       </button>
-      <button data-panel="roadmap" aria-controls="roadmap" aria-expanded="false" aria-label="Планы обновления">
-        Планы<span> обновления</span>
-      </button>
     </div>
+    <button
+      id="roadmap-help"
+      type="button"
+      data-panel="roadmap"
+      aria-controls="roadmap"
+      aria-expanded="false"
+      aria-label="Планы обновления"
+      title="Планы обновления"
+    >
+      ?
+    </button>
     <div id="drop-targets" role="group" aria-label="Свободные крепления"></div>
     <main>
       <aside id="builder" hidden>
@@ -737,7 +745,7 @@
       </aside>
     </main>
     <footer class="site-credit">powered by gasay.technology</footer>
-
+
     <dialog id="remove-fan" aria-labelledby="remove-title">
       <h2 id="remove-title">Снять вентилятор?</h2>
       <p id="remove-info"></p>
