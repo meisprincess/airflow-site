@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-DIBXUDyH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BH-R7Nv5.css">
+    <script type="module" crossorigin src="./assets/index-BMg5lBAH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CfxxtH1g.css">
   </head>
   <body>
     <header>
@@ -33,9 +33,9 @@
         <h2>Сборка</h2>
         <div class="build-actions">
           <button data-panel="library" aria-controls="library" title="Сохранить или сравнить сборки">Мои сборки</button>
-          <button data-panel="suggest" aria-controls="suggest">+ Добавить комплектующие</button>
+          <button data-panel="suggest" aria-controls="suggest">+ Добавить деталь</button>
         </div>
-        <table class="parts">
+        <table class="parts" aria-label="Комплектующие и цены">
           <tbody id="parts-table"></tbody>
           <tfoot>
             <tr>
@@ -49,29 +49,35 @@
           <ul id="fit-results"></ul>
           <small>Зазоры приблизительные. Допустимый ток разъёма для разветвителя указан в документации платы.</small>
         </details>
-        <details id="mount-settings" class="assembly">
-          <summary>Монтаж</summary>
-          <label><input id="gpu-vertical" type="checkbox" /> Вертикальная видеокарта</label>
-          <button id="open-radiator">Настроить СЖО</button>
-        </details>
         <details class="assembly" id="layers">
-          <summary>Панели и вид деталей</summary>
-          <strong>Снять панели</strong>
-          <div class="covers">
-            <label><input type="checkbox" data-cover="left" /> Боковую</label>
-            <label><input type="checkbox" data-cover="front" /> Переднюю</label>
-            <label><input type="checkbox" data-cover="top" /> Верхнюю</label>
-          </div>
-          <small>Снятие открывает поток и отключает герметичный режим. Настройки деталей меняют только вид.</small>
-          <div id="layer-switches"></div>
-          <button id="layers-reset">Показать все детали</button>
-        </details>
-        <details id="case-info" class="assembly">
-          <summary>О корпусе</summary>
-          <p id="case-desc"></p>
-          <p id="case-link-row" hidden>
-            <a id="case-link" href="#" target="_blank" rel="noopener">Карточка корпуса на buildcores.com →</a>
-          </p>
+          <summary>Дополнительные настройки<small>Монтаж, панели и сведения о корпусе</small></summary>
+          <section id="mount-settings">
+            <strong>Монтаж</strong>
+            <label><input id="gpu-vertical" type="checkbox" /> Вертикальная видеокарта</label>
+            <button id="open-radiator">Настроить СЖО</button>
+          </section>
+          <section>
+            <strong>Снять панели</strong>
+            <div class="covers">
+              <label><input type="checkbox" data-cover="left" /> Боковую</label>
+              <label><input type="checkbox" data-cover="front" /> Переднюю</label>
+              <label><input type="checkbox" data-cover="top" /> Верхнюю</label>
+            </div>
+            <small>Снятие панелей открывает поток и отключает герметичный режим.</small>
+          </section>
+          <details>
+            <summary>Видимость деталей</summary>
+            <small>Эти настройки меняют только вид модели.</small>
+            <div id="layer-switches"></div>
+            <button id="layers-reset">Показать все детали</button>
+          </details>
+          <details id="case-info">
+            <summary>О корпусе</summary>
+            <p id="case-desc"></p>
+            <p id="case-link-row" hidden>
+              <a id="case-link" href="#" target="_blank" rel="noopener">Карточка корпуса на buildcores.com →</a>
+            </p>
+          </details>
         </details>
       </aside>
 
@@ -229,7 +235,7 @@
             </div>
             <section id="cool-fans" hidden>
               <label class="rpm-ctl">
-                Все вентиляторы
+                Общая скорость
                 <input type="range" id="rpm" min="0.4" max="1.5" step="0.05" value="1" />
                 <span id="rpm-val">100%</span>
               </label>
@@ -238,31 +244,35 @@
                 ><span>Выдув <b id="exhaust-cfm">—</b></span>
               </div>
               <div id="cooling-summary">
-                <label><input id="exterior-flow" type="checkbox" checked /> Показывать поток снаружи</label>
-                <small
-                  >Голубые следы показывают приток, оранжевые — выход воздуха через открытые решётки. Снаружи показано
-                  продолжение потока у стенки.</small
-                >
-                <label><input id="sealed" type="checkbox" /> Герметичный корпус без воздухообмена</label>
-                <button id="no-extras" style="grid-column: 1/-1">Убрать корпусные вентиляторы</button>
-                <small>Кулеры CPU, GPU и СЖО останутся. При закрытых решётках воздух циркулирует внутри.</small>
                 <div id="balance"></div>
                 <div id="noise"></div>
                 <label><input id="automatic" type="checkbox" /> Автообороты по температуре</label>
-                <small>40% при 35 °C → 150% при 90 °C по самому горячему чипу</small>
+                <small class="auto-hint">По температуре самого горячего чипа. От 40% при 35 °C до 150% при 90 °C.</small>
                 <button id="balance-fans">Сбалансировать поток</button>
                 <button id="undo-fans" hidden>Отменить</button>
                 <small id="advice" aria-live="polite"></small>
+                <details class="fan-extra">
+                  <summary>Дополнительные настройки</summary>
+                  <label><input id="exterior-flow" type="checkbox" checked /> Показывать поток снаружи</label>
+                  <small>Голубые следы показывают приток воздуха, оранжевые — выход через решётки.</small>
+                  <label><input id="sealed" type="checkbox" /> Герметичный корпус</label>
+                  <small>При закрытых решётках воздух циркулирует только внутри корпуса.</small>
+                  <button id="no-extras">Убрать корпусные вентиляторы</button>
+                  <small>Кулеры CPU, GPU и СЖО останутся.</small>
+                </details>
               </div>
-              <p class="fan-help">
-                Кнопка с номером включает вентилятор. Справа указаны об/мин с учётом общего множителя. Нумерация снизу
-                вверх или от задней стенки к передней.
-              </p>
+              <details class="fan-extra">
+                <summary>Как настроить вентиляторы по отдельности</summary>
+                <p class="fan-help">
+                  Нажмите номер, чтобы включить или выключить вентилятор. Нумерация идёт снизу вверх или от задней стенки
+                  к передней. Справа показаны обороты с учётом общей скорости.
+                </p>
+                <p class="fan-help">
+                  Кривая задаёт долю максимальных оборотов независимо от общего ползунка. Между порогами скорость меняется
+                  линейно. Для Reverse Blade направление указано по потоку.
+                </p>
+              </details>
               <div id="vent-controls"></div>
-              <p class="fan-help">
-                Кривые задают долю максимальных оборотов независимо от общего ползунка. Между порогами скорость меняется
-                линейно. Для Reverse Blade направление указано по потоку.
-              </p>
               <div id="fan-config-host"></div>
             </section>
             <section id="cool-curve" hidden>
@@ -522,134 +532,19 @@
         <button class="dismiss" aria-label="Закрыть симуляции">×</button>
         <h2 id="simulation-heading">Симуляции</h2>
         <section id="cool-temp">
-          <div class="simulation-actions">
-            <button id="thermal" aria-pressed="false" title="Температуры, вихри, давление и источники воздуха">
-              Карты потока
-            </button>
-            <button id="open-analysis">Анализ и оптимизация</button>
-            <button id="open-tests">Сравнительный тест</button>
-          </div>
           <section id="room-settings">
             <label for="room-temp">Температура комнаты <output id="room-value" for="room-temp">24 °C</output></label>
             <input type="range" min="5" max="45" step="0.5" value="24" id="room-temp" />
-            <small>Текущая температура → прогноз после прогрева</small>
+            <small>Сейчас → после прогрева</small>
             <div id="thermal-forecast"></div>
           </section>
-          <details class="advanced" id="loop-panel">
-            <summary>Жидкостный контур</summary>
-            <small id="loop-tip"></small>
-            <label><input type="checkbox" id="loop-enabled" /> Собрать контур с блоком CPU</label>
-            <section hidden id="loop-inputs">
-              <label><input type="checkbox" id="loop-gpu" /> Водоблок GPU вместо вентиляторов</label>
-              <label
-                >Первый блок<select id="loop-first">
-                  <option value="cpu">CPU</option>
-                  <option value="gpu">GPU</option>
-                </select></label
-              >
-              <label
-                >Расход помпы, л/ч<input id="loop-flow" type="number" min="20" max="600" step="10" value="120"
-              /></label>
-              <label
-                >Объём жидкости, мл<input id="loop-volume" type="number" min="100" max="1000" step="50" value="250"
-              /></label>
-              <label>Цвет жидкости<input type="color" id="loop-color" value="#36dfed" /></label>
-              <output id="loop-route"></output><output id="loop-data"></output>
-              <small
-                >Трасса трубок схематична. Проверьте зазоры, фитинги и совместимость водоблоков перед сборкой.</small
-              >
-            </section>
-          </details>
-          <details class="advanced" id="throttle">
-            <summary>Троттлинг и FPS после прогрева</summary>
-            <div class="limit-fields">
-              <label>CPU, °C<input id="cpu-limit" type="number" min="40" max="120" value="95" /></label>
-              <label>GPU, °C<input id="gpu-limit" type="number" min="40" max="120" value="85" /></label>
-              <label>FPS до<input id="base-fps" type="number" min="1" max="2000" value="120" /></label>
-            </div>
-            <div id="throttle-result"></div>
-            <small
-              >Оценка при неизменных нагрузке и обдуве. Задайте пороги и исходный FPS для своей игры. Частоты
-              отсчитываются от Boost из каталога. Модель связывает мощность с кубом частоты и учитывает большее из двух
-              замедлений. Лимиты по умолчанию условные.</small
-            >
-          </details>
-          <details class="advanced" id="room-panel">
-            <summary>Размещение корпуса</summary>
-            <label><input id="room-enabled" type="checkbox" /> Показать стол и стену</label>
-            <section id="room-inputs" hidden>
-              <label>До задней стены, см<input type="number" id="room-rear" min="1" max="60" value="12" /></label>
-              <label
-                >До стола снизу, см<input type="number" id="room-base" min="0.5" max="15" step="0.5" value="2"
-              /></label>
-              <label><input type="checkbox" id="room-niche" /> Установить в нишу</label>
-              <div id="room-niche-gaps" hidden>
-                <label>Зазор сверху, см<input type="number" id="room-top" min="1" max="40" value="8" /></label>
-                <label>С каждой стороны, см<input type="number" id="room-side" min="1" max="40" value="5" /></label>
-              </div>
-              <output id="room-data"></output>
-              <small
-                >Зазоры меняют сопротивление у решёток. Возврат тёплого воздуха рассчитан для общего объёма вокруг
-                корпуса.</small
-              >
-            </section>
-          </details>
-          <details class="advanced" id="sync-panel">
-            <summary>Датчики ПК</summary>
-            <small
-              >В Chrome или Edge выберите обновляемый журнал HWiNFO (.csv), MSI Afterburner (.hml) или live.json. Чтение
-              раз в 2 с только на этом устройстве. Показания отделены от расчёта.</small
-            >
-            <button id="sync-start">Выбрать файл датчиков</button>
-            <button id="sync-stop" disabled>Отключить</button>
-            <output id="sync-status" role="status">Отключено</output>
-            <output id="sync-readout"></output>
-            <details>
-              <summary>Локальное приложение для Windows</summary>
-              <small
-                >Скачайте и запустите скрипт PowerShell. Он пишет загрузку CPU, доступные температуры Libre Hardware
-                Monitor и NVIDIA в %LOCALAPPDATA%\AirFlowLab\live.json. Выберите этот файл выше. Для остановки записи
-                нажмите Ctrl+C в PowerShell.</small
-              >
-              <button id="sync-download">Скачать AirFlow-Sensors.ps1</button>
-            </details>
-          </details>
-          <details id="calibration">
-            <summary>Калибровка температур <small id="cal-state"></small></summary>
-            <div id="cal-body">
-              <strong id="cal-context"></strong>
-              <div id="cal-model"></div>
-              <p>
-                Введите средние показания после прогрева ПК при выбранной нагрузке. Достаточно одного чипа. Поправки
-                учитывают разницу температур в комнате и применяются к прогнозу для выбранной температуры комнаты.
-              </p>
-              <form id="cal-form">
-                <label
-                  >При замере, °C<input name="ambient" type="number" step="any" min="-10" max="55" required
-                /></label>
-                <label>CPU, °C<input name="cpu" type="number" step="any" min="-10" max="130" /></label>
-                <label>GPU, °C<input name="gpu" type="number" step="any" min="-10" max="130" /></label>
-                <button type="submit">Добавить замер</button>
-              </form>
-              <div class="cal-actions">
-                <button id="cal-import">Импорт CSV / HML</button>
-                <button id="cal-export">Шаблон CSV</button>
-                <input id="cal-file" type="file" accept=".csv,.hml,text/csv" hidden />
-              </div>
-              <small
-                >Для HWiNFO (.csv) и MSI Afterburner (.hml) укажите температуру комнаты. Загрузите запись одной нагрузки
-                после прогрева. Сохранится один замер по медиане каждого датчика. До 25 МБ.</small
-              >
-              <small>Для ручных замеров используйте шаблон CSV со столбцами ambient, cpu, gpu в °C.</small>
-              <p id="cal-message" role="status"></p>
-              <label><input id="cal-enabled" type="checkbox" checked /> Применять медианную поправку</label>
-              <small
-                >Замеры хранятся в этом браузере отдельно для каждой сборки, нагрузки и настройки вентиляторов.</small
-              >
-              <div id="cal-history"></div>
-            </div>
-          </details>
-          <details class="advanced">
+          <div id="warn-box"></div>
+          <div class="simulation-actions">
+            <button id="open-tests">Запустить тест</button>
+            <button id="thermal" aria-pressed="false" title="Температуры, вихри, давление и источники воздуха">Карты потока</button>
+            <button id="open-analysis" title="Анализ и оптимизация охлаждения">Анализ</button>
+          </div>
+          <details class="advanced" id="power-details">
             <summary>Температуры и мощность</summary>
             <div id="temps"></div>
             <details class="thermal-notes">
@@ -729,13 +624,129 @@
 
             <div class="stat"><span>Тепловыделение</span><b id="heatload">—</b></div>
             <div class="stat"><span>Требуемая мощность БП</span><b id="psu-need">—</b></div>
-            <div id="warn-box"></div>
             <p class="hint">
               Каталог и фото —
               <a href="https://www.buildcores.com/products" target="_blank" rel="noopener">buildcores.com</a>, цены —
               розница США в $. Температуры расчётные. Поправки по датчикам можно настроить в разделе «Калибровка
               температур».
             </p>
+          </details>
+          <details id="simulation-options">
+            <summary>Дополнительные настройки</summary>
+            <details class="advanced" id="loop-panel">
+              <summary>Жидкостный контур</summary>
+              <small id="loop-tip"></small>
+              <label><input type="checkbox" id="loop-enabled" /> Собрать контур с блоком CPU</label>
+              <section hidden id="loop-inputs">
+                <label><input type="checkbox" id="loop-gpu" /> Водоблок GPU вместо вентиляторов</label>
+                <label
+                  >Первый блок<select id="loop-first">
+                    <option value="cpu">CPU</option>
+                    <option value="gpu">GPU</option>
+                  </select></label
+                >
+                <label
+                  >Расход помпы, л/ч<input id="loop-flow" type="number" min="20" max="600" step="10" value="120"
+                /></label>
+                <label
+                  >Объём жидкости, мл<input id="loop-volume" type="number" min="100" max="1000" step="50" value="250"
+                /></label>
+                <label>Цвет жидкости<input type="color" id="loop-color" value="#36dfed" /></label>
+                <output id="loop-route"></output><output id="loop-data"></output>
+                <small
+                  >Трасса трубок схематична. Проверьте зазоры, фитинги и совместимость водоблоков перед сборкой.</small
+                >
+              </section>
+            </details>
+            <details class="advanced" id="throttle">
+              <summary>Троттлинг и FPS после прогрева</summary>
+              <div class="limit-fields">
+                <label>CPU, °C<input id="cpu-limit" type="number" min="40" max="120" value="95" /></label>
+                <label>GPU, °C<input id="gpu-limit" type="number" min="40" max="120" value="85" /></label>
+                <label>FPS до<input id="base-fps" type="number" min="1" max="2000" value="120" /></label>
+              </div>
+              <div id="throttle-result"></div>
+              <small
+                >Оценка при неизменных нагрузке и обдуве. Задайте пороги и исходный FPS для своей игры. Частоты
+                отсчитываются от Boost из каталога. Модель связывает мощность с кубом частоты и учитывает большее из двух
+                замедлений. Лимиты по умолчанию условные.</small
+              >
+            </details>
+            <details class="advanced" id="room-panel">
+              <summary>Размещение корпуса</summary>
+              <label><input id="room-enabled" type="checkbox" /> Показать стол и стену</label>
+              <section id="room-inputs" hidden>
+                <label>До задней стены, см<input type="number" id="room-rear" min="1" max="60" value="12" /></label>
+                <label
+                  >До стола снизу, см<input type="number" id="room-base" min="0.5" max="15" step="0.5" value="2"
+                /></label>
+                <label><input type="checkbox" id="room-niche" /> Установить в нишу</label>
+                <div id="room-niche-gaps" hidden>
+                  <label>Зазор сверху, см<input type="number" id="room-top" min="1" max="40" value="8" /></label>
+                  <label>С каждой стороны, см<input type="number" id="room-side" min="1" max="40" value="5" /></label>
+                </div>
+                <output id="room-data"></output>
+                <small
+                  >Зазоры меняют сопротивление у решёток. Возврат тёплого воздуха рассчитан для общего объёма вокруг
+                  корпуса.</small
+                >
+              </section>
+            </details>
+            <details class="advanced" id="sync-panel">
+              <summary>Датчики ПК</summary>
+              <small
+                >В Chrome или Edge выберите обновляемый журнал HWiNFO (.csv), MSI Afterburner (.hml) или live.json. Чтение
+                раз в 2 с только на этом устройстве. Показания отделены от расчёта.</small
+              >
+              <button id="sync-start">Выбрать файл датчиков</button>
+              <button id="sync-stop" disabled>Отключить</button>
+              <output id="sync-status" role="status">Отключено</output>
+              <output id="sync-readout"></output>
+              <details>
+                <summary>Локальное приложение для Windows</summary>
+                <small
+                  >Скачайте и запустите скрипт PowerShell. Он пишет загрузку CPU, доступные температуры Libre Hardware
+                  Monitor и NVIDIA в %LOCALAPPDATA%\AirFlowLab\live.json. Выберите этот файл выше. Для остановки записи
+                  нажмите Ctrl+C в PowerShell.</small
+                >
+                <button id="sync-download">Скачать AirFlow-Sensors.ps1</button>
+              </details>
+            </details>
+            <details id="calibration">
+              <summary>Калибровка температур <small id="cal-state"></small></summary>
+              <div id="cal-body">
+                <strong id="cal-context"></strong>
+                <div id="cal-model"></div>
+                <p>
+                  Введите средние показания после прогрева ПК при выбранной нагрузке. Достаточно одного чипа. Поправки
+                  учитывают разницу температур в комнате и применяются к прогнозу для выбранной температуры комнаты.
+                </p>
+                <form id="cal-form">
+                  <label
+                    >При замере, °C<input name="ambient" type="number" step="any" min="-10" max="55" required
+                  /></label>
+                  <label>CPU, °C<input name="cpu" type="number" step="any" min="-10" max="130" /></label>
+                  <label>GPU, °C<input name="gpu" type="number" step="any" min="-10" max="130" /></label>
+                  <button type="submit">Добавить замер</button>
+                </form>
+                <div class="cal-actions">
+                  <button id="cal-import">Импорт CSV / HML</button>
+                  <button id="cal-export">Шаблон CSV</button>
+                  <input id="cal-file" type="file" accept=".csv,.hml,text/csv" hidden />
+                </div>
+                <small
+                  >Для HWiNFO (.csv) и MSI Afterburner (.hml) укажите температуру комнаты. Загрузите запись одной нагрузки
+                  после прогрева. Сохранится один замер по медиане каждого датчика. До 25 МБ.</small
+                >
+                <small>Для ручных замеров используйте шаблон CSV со столбцами ambient, cpu, gpu в °C.</small>
+                <p id="cal-message" role="status"></p>
+                <label><input id="cal-enabled" type="checkbox" checked /> Применять медианную поправку</label>
+                <small
+                  >Замеры хранятся в этом браузере отдельно для каждой сборки, нагрузки и настройки вентиляторов.</small
+                >
+                <div id="cal-history"></div>
+              </div>
+            </details>
           </details>
         </section>
       </aside>
