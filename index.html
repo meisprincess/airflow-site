@@ -8,10 +8,10 @@
       content="Соберите ПК в 3D, настройте вентиляторы и сравните воздушные потоки и температуры комплектующих в AirFlow Lab."
     />
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-Cx0mmtmK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-gl9LNnIm.css">
+    <script type="module" crossorigin src="./assets/index-pi8BJfFB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-fgapjjjh.css">
   </head>
   <body>
     <header>
@@ -139,32 +139,29 @@
           <div id="heat-values"></div>
           <div id="heat-info"></div>
         </div>
-        <details id="scene-tools">
-          <summary>Вид</summary>
-          <div id="tools" aria-label="Инструменты сцены">
-            <button id="pick-case">
-              <svg viewBox="0 0 24 24">
-                <rect x="5" y="2" width="14" height="20" rx="2" />
-                <circle cx="12" cy="9" r="4" />
-                <path d="M9 17h6" /></svg
-              >Корпус
-            </button>
-            <button id="arrows" title="⊙ К зрителю · ⊗ От зрителя" aria-pressed="true">
-              <svg viewBox="0 0 24 24"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4l5 5M4 17l5-5" /></svg>Стрелки
-            </button>
-            <button id="particles" aria-pressed="true">
-              <svg viewBox="0 0 24 24">
-                <path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M2 16h11a3 3 0 1 1-3 3" /></svg
-              >Поток
-            </button>
-            <button id="reset-view">
-              <svg viewBox="0 0 24 24">
-                <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
-                <circle cx="12" cy="12" r="4" /></svg
-              >Ракурс
-            </button>
-          </div>
-        </details>
+        <div id="tools" role="group" aria-label="Инструменты сцены">
+          <button id="pick-case">
+            <svg viewBox="0 0 24 24">
+              <rect x="5" y="2" width="14" height="20" rx="2" />
+              <circle cx="12" cy="9" r="4" />
+              <path d="M9 17h6" /></svg
+            >Корпус
+          </button>
+          <button id="arrows" title="⊙ К зрителю · ⊗ От зрителя" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4l5 5M4 17l5-5" /></svg>Стрелки
+          </button>
+          <button id="particles" aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M2 16h11a3 3 0 1 1-3 3" /></svg
+            >Поток
+          </button>
+          <button id="reset-view">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
+              <circle cx="12" cy="12" r="4" /></svg
+            >Ракурс
+          </button>
+        </div>
         <div id="controls-bar">
           <button id="pc-power" title="Выключить ПК" aria-label="Выключить ПК" aria-pressed="true">⏻</button>
           <button id="btn-flow">⏸ Пауза потока</button>
@@ -614,6 +611,7 @@
         <button class="dismiss" aria-label="Закрыть настройки вентиляторов">×</button>
         <h2>Вентиляторы</h2>
         <button id="mount-default" data-cool="editor" hidden>Вентиляторы</button>
+        <button id="mount-radiator" data-cool="aio" hidden>Радиатор</button>
         <div id="mount-tools" hidden>
           <div class="mount-head">
             <strong id="mount-title">Настройки</strong>
@@ -625,9 +623,8 @@
             <button id="multi-fans" aria-pressed="false" title="Также Ctrl или Shift и клик">Выбрать несколько</button>
             <button id="edit-curve" data-cool="curve" aria-pressed="false" hidden>Кривая</button>
             <button aria-pressed="false" data-cool="fans">Все вентиляторы</button>
-            <button aria-pressed="false" data-cool="parts">CPU и GPU</button>
-            <button id="aio-bank">Вентиляторы СЖО</button>
-            <button data-cool="aio" aria-pressed="false">Радиатор</button>
+            <button id="mount-parts" aria-pressed="false" data-cool="parts" hidden>CPU и GPU</button>
+            <button id="aio-bank" hidden>Выбрать вентиляторы радиатора</button>
           </div>
           <div id="batch-tools" hidden>
             <div class="batch-options">
@@ -740,7 +737,7 @@
       </aside>
     </main>
     <footer class="site-credit">powered by gasay.technology</footer>
-
+
     <dialog id="remove-fan" aria-labelledby="remove-title">
       <h2 id="remove-title">Снять вентилятор?</h2>
       <p id="remove-info"></p>
