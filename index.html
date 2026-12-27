@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-BMg5lBAH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CfxxtH1g.css">
+    <script type="module" crossorigin src="./assets/index-cJ2D8EXO.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BpKlCRzI.css">
   </head>
   <body>
     <header>
@@ -82,61 +82,44 @@
       </aside>
 
       <!-- Центр: 3D -->
-      <section id="viewport">
-        <div id="heat-key" hidden>
-          <select id="heat-mode" aria-label="Режим анализа воздуха">
-            <option value="heat">Температуры</option>
-            <option value="surface">Нагрев деталей</option>
-            <option value="vortex">Завихрения</option>
-            <option value="pressure">Давление</option>
-            <option value="flow">Застой и возврат</option>
-            <option value="origins">Источники и пути воздуха</option>
-          </select>
-          <select hidden id="surface-part" aria-label="Деталь для тепловой карты">
-            <option value="">Все детали</option>
-            <option value="cpu">CPU</option>
-            <option value="cooler">Кулер / СЖО</option>
-            <option value="gpu">Видеокарта</option>
-            <option value="ram">Память</option>
-            <option value="storage">Диск</option>
-            <option value="mb">Материнская плата</option>
-            <option value="psu">Блок питания</option>
-          </select>
-          <div id="slice-controls" hidden>
-            <select id="slice-axis" aria-label="Плоскость среза">
-              <option value="0">YZ · сбоку</option>
-              <option value="1">XZ · сверху</option>
-              <option value="2">XY · спереди</option>
-            </select>
-            <input id="slice-pos" type="range" min="0" max="100" value="50" aria-label="Положение среза" />
-            <output id="slice-depth" for="slice-pos"></output>
-          </div>
-          <span id="heat-scale"><span id="heat-low"></span><i></i><span id="heat-high"></span></span>
-          <div id="heat-values"></div>
-          <div id="heat-info"></div>
-        </div>
+      <section id="viewport"></section>
         <div id="tools" role="group" aria-label="Инструменты сцены">
-          <button id="pick-case">
+          <button id="pick-case" aria-label="Выбрать корпус" title="Выбрать корпус">
             <svg viewBox="0 0 24 24">
               <rect x="5" y="2" width="14" height="20" rx="2" />
               <circle cx="12" cy="9" r="4" />
               <path d="M9 17h6" /></svg
-            >Корпус
+            ><span>Корпус</span>
           </button>
-          <button id="arrows" title="⊙ К зрителю · ⊗ От зрителя" aria-pressed="true">
-            <svg viewBox="0 0 24 24"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4l5 5M4 17l5-5" /></svg>Стрелки
+          <button id="arrows" aria-label="Стрелки" title="Стрелки · ⊙ к зрителю · ⊗ от зрителя" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4l5 5M4 17l5-5" /></svg><span>Стрелки</span>
           </button>
-          <button id="particles" aria-pressed="true">
+          <button id="particles" aria-label="Поток воздуха" title="Поток воздуха" aria-pressed="true">
             <svg viewBox="0 0 24 24">
               <path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M2 16h11a3 3 0 1 1-3 3" /></svg
-            >Поток
+            ><span>Поток</span>
           </button>
-          <button id="reset-view">
+          <button id="reset-view" aria-label="Сбросить ракурс" title="Сбросить ракурс">
             <svg viewBox="0 0 24 24">
               <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />
               <circle cx="12" cy="12" r="4" /></svg
-            >Ракурс
+            ><span>Ракурс</span>
           </button>
+          <div id="controls-bar">
+            <button id="pc-power" title="Выключить ПК" aria-label="Выключить ПК" aria-pressed="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0" /></svg>
+            </button>
+            <button id="btn-flow" title="Пауза или запуск потока">⏸ Пауза потока</button>
+            <button id="btn-rotate" aria-label="Автовращение" title="Автовращение">
+              <svg viewBox="0 0 24 24">
+                <path d="M10 18c-5-.5-8-3-8-6 0-3.5 4.5-6 10-6s10 2.5 10 6c0 2.5-2 4.5-5 5.5M7 14l4 4-4 4" />
+                <circle cx="12" cy="12" r="1.5" />
+              </svg>
+            </button>
+            <button id="move-fans" aria-pressed="false" title="Добавлять и перетаскивать вентиляторы в 3D" hidden>
+              Вентиляторы 3D
+            </button>
+          </div>
         </div>
         <div id="scene-status">
           <div id="legend" aria-label="Цвет стрелок">
@@ -144,6 +127,16 @@
             <span><i class="dot cold"></i> Вдув</span>
             <span><i class="dot warm"></i> Выдув</span>
             <span><i class="dot hot"></i> CPU / GPU</span><span class="axial-key">⊙ к вам &nbsp; ⊗ от вас</span>
+          </div>
+          <div id="readout">
+            <div>
+              <span>CPU <b id="live-cpu">—</b></span>
+              <span>GPU <b id="live-gpu">—</b></span>
+            </div>
+            <label for="workload">
+              <span>Нагрузка</span>
+              <select id="workload" aria-label="Нагрузка"></select>
+            </label>
           </div>
           <button
             id="roadmap-help"
@@ -156,23 +149,8 @@
           >
             ?
           </button>
-          <div id="readout">
-            <div>
-              <span>CPU <b id="live-cpu">—</b></span
-              ><span>GPU <b id="live-gpu">—</b></span>
-            </div>
-            <label for="workload">Нагрузка <select id="workload"></select></label>
-          </div>
         </div>
         <div id="scene-dock">
-          <div id="controls-bar">
-            <button id="pc-power" title="Выключить ПК" aria-label="Выключить ПК" aria-pressed="true">⏻</button>
-            <button id="btn-flow">⏸ Пауза потока</button>
-            <button id="btn-rotate">⟳ Автовращение</button>
-            <button id="move-fans" aria-pressed="false" title="Добавлять и перетаскивать вентиляторы в 3D" hidden>
-              Вентиляторы 3D
-            </button>
-          </div>
           <aside id="telemetry" aria-label="Настройки вентиляторов" hidden>
             <button class="dismiss" aria-label="Закрыть настройки вентиляторов">×</button>
             <h2>Вентиляторы</h2>
@@ -308,7 +286,6 @@
             </section>
           </aside>
         </div>
-      </section>
 
       <aside id="suggest" hidden aria-labelledby="suggest-title">
         <button class="dismiss" aria-label="Закрыть форму">×</button>
@@ -544,6 +521,38 @@
             <button id="thermal" aria-pressed="false" title="Температуры, вихри, давление и источники воздуха">Карты потока</button>
             <button id="open-analysis" title="Анализ и оптимизация охлаждения">Анализ</button>
           </div>
+        <div id="heat-key" hidden>
+          <select id="heat-mode" aria-label="Режим анализа воздуха">
+            <option value="heat">Температуры</option>
+            <option value="surface">Нагрев деталей</option>
+            <option value="vortex">Завихрения</option>
+            <option value="pressure">Давление</option>
+            <option value="flow">Застой и возврат</option>
+            <option value="origins">Источники и пути воздуха</option>
+          </select>
+          <select hidden id="surface-part" aria-label="Деталь для тепловой карты">
+            <option value="">Все детали</option>
+            <option value="cpu">CPU</option>
+            <option value="cooler">Кулер / СЖО</option>
+            <option value="gpu">Видеокарта</option>
+            <option value="ram">Память</option>
+            <option value="storage">Диск</option>
+            <option value="mb">Материнская плата</option>
+            <option value="psu">Блок питания</option>
+          </select>
+          <div id="slice-controls" hidden>
+            <select id="slice-axis" aria-label="Плоскость среза">
+              <option value="0">YZ · сбоку</option>
+              <option value="1">XZ · сверху</option>
+              <option value="2">XY · спереди</option>
+            </select>
+            <input id="slice-pos" type="range" min="0" max="100" value="50" aria-label="Положение среза" />
+            <output id="slice-depth" for="slice-pos"></output>
+          </div>
+          <span id="heat-scale"><span id="heat-low"></span><i></i><span id="heat-high"></span></span>
+          <div id="heat-values"></div>
+          <div id="heat-info"></div>
+        </div>
           <details class="advanced" id="power-details">
             <summary>Температуры и мощность</summary>
             <div id="temps"></div>
