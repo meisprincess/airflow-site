@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-CS3GrXUb.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-6ZDdFXRL.css">
+    <script type="module" crossorigin src="./assets/index-C5sW8J4-.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D1YC1I-T.css">
   </head>
   <body>
     <header>
@@ -36,17 +36,6 @@
         + Добавить<span> свои комплектующие</span>
       </button>
     </div>
-    <button
-      id="roadmap-help"
-      type="button"
-      data-panel="roadmap"
-      aria-controls="roadmap"
-      aria-expanded="false"
-      aria-label="Планы обновления"
-      title="Планы обновления"
-    >
-      ?
-    </button>
     <div id="drop-targets" role="group" aria-label="Свободные крепления"></div>
     <main>
       <aside id="builder" hidden>
@@ -94,27 +83,6 @@
 
       <!-- Центр: 3D -->
       <section id="viewport">
-        <div id="readout">
-          <div>
-            <span>CPU <b id="live-cpu">—</b></span
-            ><span>GPU <b id="live-gpu">—</b></span>
-          </div>
-          <div class="comparison-heading">
-            <strong>До / после</strong>
-            <button id="capture-baseline" type="button">Сохранить «до»</button>
-          </div>
-          <table id="quick-comparison" hidden>
-            <thead>
-              <tr>
-                <th scope="col">Расчёт</th>
-                <th scope="col">До</th>
-                <th scope="col">После</th>
-                <th scope="col">Разница</th>
-              </tr>
-            </thead>
-            <tbody id="quick-comparison-rows"></tbody>
-          </table>
-        </div>
         <div id="heat-key" hidden>
           <select id="heat-mode" aria-label="Режим анализа воздуха">
             <option value="heat">Температуры</option>
@@ -170,19 +138,185 @@
             >Ракурс
           </button>
         </div>
-        <div id="controls-bar">
-          <button id="pc-power" title="Выключить ПК" aria-label="Выключить ПК" aria-pressed="true">⏻</button>
-          <button id="btn-flow">⏸ Пауза потока</button>
-          <button id="btn-rotate">⟳ Автовращение</button>
-          <button id="move-fans" aria-pressed="false" title="Добавлять и перетаскивать вентиляторы в 3D" hidden>
-            Вентиляторы 3D
+        <div id="scene-status">
+          <div id="legend" aria-label="Цвет стрелок">
+            <b>Стрелки</b>
+            <span><i class="dot cold"></i> Вдув</span>
+            <span><i class="dot warm"></i> Выдув</span>
+            <span><i class="dot hot"></i> CPU / GPU</span><span class="axial-key">⊙ к вам &nbsp; ⊗ от вас</span>
+          </div>
+          <button
+            id="roadmap-help"
+            type="button"
+            data-panel="roadmap"
+            aria-controls="roadmap"
+            aria-expanded="false"
+            aria-label="Планы обновления"
+            title="Планы обновления"
+          >
+            ?
           </button>
+          <div id="readout">
+            <div>
+              <span>CPU <b id="live-cpu">—</b></span
+              ><span>GPU <b id="live-gpu">—</b></span>
+            </div>
+            <div class="comparison-heading">
+              <strong>До / после</strong>
+              <button id="capture-baseline" type="button">Сохранить «до»</button>
+            </div>
+            <table id="quick-comparison" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">Расчёт</th>
+                  <th scope="col">До</th>
+                  <th scope="col">После</th>
+                  <th scope="col">Разница</th>
+                </tr>
+              </thead>
+              <tbody id="quick-comparison-rows"></tbody>
+            </table>
+          </div>
         </div>
-        <div id="legend" aria-label="Цвет стрелок">
-          <b>Стрелки</b>
-          <span><i class="dot cold"></i> Вдув</span>
-          <span><i class="dot warm"></i> Выдув</span>
-          <span><i class="dot hot"></i> CPU / GPU</span><span class="axial-key">⊙ к вам &nbsp; ⊗ от вас</span>
+        <div id="scene-dock">
+          <div id="controls-bar">
+            <button id="pc-power" title="Выключить ПК" aria-label="Выключить ПК" aria-pressed="true">⏻</button>
+            <button id="btn-flow">⏸ Пауза потока</button>
+            <button id="btn-rotate">⟳ Автовращение</button>
+            <button id="move-fans" aria-pressed="false" title="Добавлять и перетаскивать вентиляторы в 3D" hidden>
+              Вентиляторы 3D
+            </button>
+          </div>
+          <aside id="telemetry" aria-label="Настройки вентиляторов" hidden>
+            <button class="dismiss" aria-label="Закрыть настройки вентиляторов">×</button>
+            <h2>Вентиляторы</h2>
+            <button id="mount-default" data-cool="editor" hidden>Вентиляторы</button>
+            <button id="mount-radiator" data-cool="aio" hidden>Радиатор</button>
+            <div id="mount-tools" hidden>
+              <div class="mount-head">
+                <strong id="mount-title">Настройки</strong>
+                <button id="mount-clear" hidden>Снять выбор</button>
+                <button id="mount-new" aria-pressed="false">＋ Добавить</button>
+              </div>
+              <select id="quick-group" aria-label="Выделить группу в 3D" hidden></select>
+              <div class="mount-head mount-modes">
+                <button id="multi-fans" aria-pressed="false" title="Также Ctrl или Shift и клик">
+                  Выбрать несколько
+                </button>
+                <button id="edit-curve" data-cool="curve" aria-pressed="false" hidden>Кривая</button>
+                <button aria-pressed="false" data-cool="fans">Все вентиляторы</button>
+                <button id="mount-parts" aria-pressed="false" data-cool="parts" hidden>CPU и GPU</button>
+                <button id="aio-bank" hidden>Выбрать вентиляторы радиатора</button>
+              </div>
+              <div id="batch-tools" hidden>
+                <div class="batch-options">
+                  <label>Размер<select id="batch-size"></select></label>
+                  <label>Модель<select id="batch-model"></select></label>
+                  <label>Направление<select id="batch-role"></select></label>
+                  <label>Об/мин<input id="batch-rpm" type="number" min="0" max="4000" placeholder="Без изм." /></label>
+                </div>
+                <div class="mount-head">
+                  <button id="batch-apply">Применить</button>
+                  <button id="batch-auto" hidden>По кривой</button>
+                  <button id="batch-group">Создать группу</button>
+                  <button id="batch-remove">Удалить</button>
+                </div>
+              </div>
+              <div class="mount-options" id="mount-options" hidden>
+                <label id="mount-position-field" hidden>Положение<select id="mount-position"></select></label>
+                <label
+                  >Размер<select id="mount-size">
+                    <option value="120">120 мм</option>
+                    <option value="140">140 мм</option>
+                  </select></label
+                >
+                <label>Модель<select id="mount-model"></select></label>
+                <label
+                  >Направление<select id="mount-role">
+                    <option value="auto">По зоне</option>
+                    <option value="intake">Вдув</option>
+                    <option value="exhaust">Выдув</option>
+                  </select></label
+                >
+              </div>
+              <div id="mount-speed" hidden>
+                <button id="mount-power" aria-label="Питание вентилятора"></button>
+                <input id="mount-rpm" aria-label="Базовые обороты вентилятора" type="range" min="0" step="1" />
+                <output id="mount-value" for="mount-rpm"></output>
+              </div>
+              <div class="mount-head" id="quick-add" hidden></div>
+              <span id="mount-help" role="status"></span>
+            </div>
+            <section id="cool-fans" hidden>
+              <label class="rpm-ctl">
+                Все вентиляторы
+                <input type="range" id="rpm" min="0.4" max="1.5" step="0.05" value="1" />
+                <span id="rpm-val">100%</span>
+              </label>
+              <div class="air-totals">
+                <span>Вдув <b id="cfm">—</b></span
+                ><span>Выдув <b id="exhaust-cfm">—</b></span>
+              </div>
+              <div id="cooling-summary">
+                <label><input id="exterior-flow" type="checkbox" checked /> Показывать поток снаружи</label>
+                <small
+                  >Голубые следы показывают приток, оранжевые — выход воздуха через открытые решётки. Снаружи показано
+                  продолжение потока у стенки.</small
+                >
+                <label><input id="sealed" type="checkbox" /> Герметичный корпус без воздухообмена</label>
+                <button id="no-extras" style="grid-column: 1/-1">Убрать корпусные вентиляторы</button>
+                <small>Кулеры CPU, GPU и СЖО останутся. При закрытых решётках воздух циркулирует внутри.</small>
+                <div id="balance"></div>
+                <div id="noise"></div>
+                <label><input id="automatic" type="checkbox" /> Автообороты по температуре</label>
+                <small>40% при 35 °C → 150% при 90 °C по самому горячему чипу</small>
+                <button id="balance-fans">Сбалансировать поток</button>
+                <button id="undo-fans" hidden>Отменить</button>
+                <small id="advice" aria-live="polite"></small>
+              </div>
+              <p class="fan-help">
+                Кнопка с номером включает вентилятор. Справа указаны об/мин с учётом общего множителя. Нумерация снизу
+                вверх или от задней стенки к передней.
+              </p>
+              <div id="vent-controls"></div>
+              <p class="fan-help">
+                Кривые задают долю максимальных оборотов независимо от общего ползунка. Между порогами скорость меняется
+                линейно. Для Reverse Blade направление указано по потоку.
+              </p>
+              <div id="fan-config-host"></div>
+            </section>
+            <section id="cool-curve" hidden>
+              <strong id="curve-title"></strong>
+              <small id="curve-scope"></small>
+              <div id="group-curve"></div>
+              <div class="curve-actions">
+                <button id="curve-enable">Применить кривую</button>
+                <button id="curve-manual">Вручную</button>
+                <button id="curve-reset">По умолчанию</button>
+              </div>
+              <output id="group-status" role="status"></output>
+              <button id="group-delete" hidden>Распустить группу</button>
+            </section>
+            <section id="cool-parts" hidden><div id="internal-fans"></div></section>
+            <section id="cool-aio" hidden>
+              <div id="rad-settings" class="assembly">
+                <label for="rad-position">Крепление СЖО</label>
+                <select id="rad-position">
+                  <option value="top">Сверху</option>
+                  <option value="side">Сбоку</option>
+                  <option value="front">Спереди</option>
+                </select>
+                <small id="rad-note"></small>
+                <label
+                  >Толщина радиатора, мм <input id="rad-mm" type="number" min="15" max="65" step="1" value="28"
+                /></label>
+                <small
+                  >Если толщина неизвестна, используется оценка 28 мм. Толщина вентиляторов добавляется отдельно.</small
+                >
+              </div>
+              <div id="rad-options"></div>
+            </section>
+          </aside>
         </div>
       </section>
 
@@ -613,134 +747,6 @@
               температур».
             </p>
           </details>
-        </section>
-      </aside>
-      <aside id="telemetry" aria-label="Настройки вентиляторов" hidden>
-        <button class="dismiss" aria-label="Закрыть настройки вентиляторов">×</button>
-        <h2>Вентиляторы</h2>
-        <button id="mount-default" data-cool="editor" hidden>Вентиляторы</button>
-        <button id="mount-radiator" data-cool="aio" hidden>Радиатор</button>
-        <div id="mount-tools" hidden>
-          <div class="mount-head">
-            <strong id="mount-title">Настройки</strong>
-            <button id="mount-clear" hidden>Снять выбор</button>
-            <button id="mount-new" aria-pressed="false">＋ Добавить</button>
-          </div>
-          <select id="quick-group" aria-label="Выделить группу в 3D" hidden></select>
-          <div class="mount-head mount-modes">
-            <button id="multi-fans" aria-pressed="false" title="Также Ctrl или Shift и клик">Выбрать несколько</button>
-            <button id="edit-curve" data-cool="curve" aria-pressed="false" hidden>Кривая</button>
-            <button aria-pressed="false" data-cool="fans">Все вентиляторы</button>
-            <button id="mount-parts" aria-pressed="false" data-cool="parts" hidden>CPU и GPU</button>
-            <button id="aio-bank" hidden>Выбрать вентиляторы радиатора</button>
-          </div>
-          <div id="batch-tools" hidden>
-            <div class="batch-options">
-              <label>Размер<select id="batch-size"></select></label>
-              <label>Модель<select id="batch-model"></select></label>
-              <label>Направление<select id="batch-role"></select></label>
-              <label>Об/мин<input id="batch-rpm" type="number" min="0" max="4000" placeholder="Без изм." /></label>
-            </div>
-            <div class="mount-head">
-              <button id="batch-apply">Применить</button>
-              <button id="batch-auto" hidden>По кривой</button>
-              <button id="batch-group">Создать группу</button>
-              <button id="batch-remove">Удалить</button>
-            </div>
-          </div>
-          <div class="mount-options" id="mount-options" hidden>
-            <label id="mount-position-field" hidden>Положение<select id="mount-position"></select></label>
-            <label
-              >Размер<select id="mount-size">
-                <option value="120">120 мм</option>
-                <option value="140">140 мм</option>
-              </select></label
-            >
-            <label>Модель<select id="mount-model"></select></label>
-            <label
-              >Направление<select id="mount-role">
-                <option value="auto">По зоне</option>
-                <option value="intake">Вдув</option>
-                <option value="exhaust">Выдув</option>
-              </select></label
-            >
-          </div>
-          <div id="mount-speed" hidden>
-            <button id="mount-power" aria-label="Питание вентилятора"></button>
-            <input id="mount-rpm" aria-label="Базовые обороты вентилятора" type="range" min="0" step="1" />
-            <output id="mount-value" for="mount-rpm"></output>
-          </div>
-          <div class="mount-head" id="quick-add" hidden></div>
-          <span id="mount-help" role="status"></span>
-        </div>
-        <section id="cool-fans" hidden>
-          <label class="rpm-ctl">
-            Все вентиляторы
-            <input type="range" id="rpm" min="0.4" max="1.5" step="0.05" value="1" />
-            <span id="rpm-val">100%</span>
-          </label>
-          <div class="air-totals">
-            <span>Вдув <b id="cfm">—</b></span
-            ><span>Выдув <b id="exhaust-cfm">—</b></span>
-          </div>
-          <div id="cooling-summary">
-            <label><input id="exterior-flow" type="checkbox" checked /> Показывать поток снаружи</label>
-            <small
-              >Голубые следы показывают приток, оранжевые — выход воздуха через открытые решётки. Снаружи показано
-              продолжение потока у стенки.</small
-            >
-            <label><input id="sealed" type="checkbox" /> Герметичный корпус без воздухообмена</label>
-            <button id="no-extras" style="grid-column: 1/-1">Убрать корпусные вентиляторы</button>
-            <small>Кулеры CPU, GPU и СЖО останутся. При закрытых решётках воздух циркулирует внутри.</small>
-            <div id="balance"></div>
-            <div id="noise"></div>
-            <label><input id="automatic" type="checkbox" /> Автообороты по температуре</label>
-            <small>40% при 35 °C → 150% при 90 °C по самому горячему чипу</small>
-            <button id="balance-fans">Сбалансировать поток</button>
-            <button id="undo-fans" hidden>Отменить</button>
-            <small id="advice" aria-live="polite"></small>
-          </div>
-          <p class="fan-help">
-            Кнопка с номером включает вентилятор. Справа указаны об/мин с учётом общего множителя. Нумерация снизу вверх
-            или от задней стенки к передней.
-          </p>
-          <div id="vent-controls"></div>
-          <p class="fan-help">
-            Кривые задают долю максимальных оборотов независимо от общего ползунка. Между порогами скорость меняется
-            линейно. Для Reverse Blade направление указано по потоку.
-          </p>
-          <div id="fan-config-host"></div>
-        </section>
-        <section id="cool-curve" hidden>
-          <strong id="curve-title"></strong>
-          <small id="curve-scope"></small>
-          <div id="group-curve"></div>
-          <div class="curve-actions">
-            <button id="curve-enable">Применить кривую</button>
-            <button id="curve-manual">Вручную</button>
-            <button id="curve-reset">По умолчанию</button>
-          </div>
-          <output id="group-status" role="status"></output>
-          <button id="group-delete" hidden>Распустить группу</button>
-        </section>
-        <section id="cool-parts" hidden><div id="internal-fans"></div></section>
-        <section id="cool-aio" hidden>
-          <div id="rad-settings" class="assembly">
-            <label for="rad-position">Крепление СЖО</label>
-            <select id="rad-position">
-              <option value="top">Сверху</option>
-              <option value="side">Сбоку</option>
-              <option value="front">Спереди</option>
-            </select>
-            <small id="rad-note"></small>
-            <label
-              >Толщина радиатора, мм <input id="rad-mm" type="number" min="15" max="65" step="1" value="28"
-            /></label>
-            <small
-              >Если толщина неизвестна, используется оценка 28 мм. Толщина вентиляторов добавляется отдельно.</small
-            >
-          </div>
-          <div id="rad-options"></div>
         </section>
       </aside>
     </main>
