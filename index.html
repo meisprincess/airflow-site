@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-CaJbwI7u.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dv9VJhHn.css">
+    <script type="module" crossorigin src="./assets/index-De79Oky3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DJLTNZX1.css">
   </head>
   <body>
     <header>
@@ -527,6 +527,26 @@
           </details>
           <h2>Температуры</h2>
           <div id="temps"></div>
+          <details class="thermal-notes">
+            <summary>Как рассчитаны температуры</summary>
+            <p id="thermal-basis"></p>
+            <p>Показаны расчётные температуры при заданной мощности до снижения частот. Учитываются прогрев, местный поток воздуха и пыль. Для деталей без подходящего теста используются характеристики и оценки по классу.</p>
+            <p>CPU · За основу взяты мощность и пик нагрева с СЖО 360 мм. Для сравнения принят воздух на входе 22 °C.
+              <a href="https://www.techspot.com/review/2915-amd-ryzen-9800x3d/" target="_blank" rel="noopener">9800X3D</a>,
+              <a href="https://www.techspot.com/review/3150-amd-ryzen-7700x3d/" target="_blank" rel="noopener">7700X3D и 7800X3D</a>,
+              <a href="https://www.techspot.com/review/2602-amd-ryzen-7600-7700-7900/" target="_blank" rel="noopener">Ryzen 7000</a> и
+              <a href="https://gamersnexus.net/coolers/champ-41-thermalright-peerless-assassin-cpu-cooler-review-benchmarks" target="_blank" rel="noopener">башенные кулеры</a>.
+            </p>
+            <p>GPU · Температура ядра. Для тестов при 21 °C в комнате принято 24 °C на входе карты.
+              <a href="https://www.techspot.com/review/2791-nvidia-geforce-rtx-4070-super/" target="_blank" rel="noopener">RTX 4070 Super</a> и
+              <a href="https://www.techspot.com/review/3015-amd-radeon-9070-xt-roundup/" target="_blank" rel="noopener">RX 9070 XT</a>.
+            </p>
+            <p>Для <a href="https://www.igorslab.de/en/ddr5-is-no-longer-a-sidegrade-adata-xpg-lancer-rgb-ddr5-6000-cl40-2x-16-gb-kit-in-the-test-with-overclocking-and-teardown/5/" target="_blank" rel="noopener">памяти</a> оценивается нагрев модуля, для
+              <a href="https://www.tomshardware.com/pc-components/cooling/samsung-990-pro-ssd-cooling-tested" target="_blank" rel="noopener">NVMe</a> — контроллера. Радиатор M.2 учитывается, если указан у накопителя. Для SATA и HDD применены приближённые коэффициенты.
+            </p>
+            <p><a href="https://www.techspot.com/review/2633-amd-b650-motherboards/" target="_blank" rel="noopener">Плата у VRM</a> — область питания CPU с обратной стороны. Для
+              <a href="https://www.tomshardware.com/reviews/corsair-rm850x-2021-power-supply-review/2" target="_blank" rel="noopener">блока питания</a> оценивается воздух на выходе при отдельном заборе воздуха. При малой нагрузке оценка менее точна.</p>
+          </details>
 
           <div class="stat"><span>Тепловыделение</span><b id="heatload">—</b></div>
           <div class="stat"><span>Требуемая мощность БП</span><b id="psu-need">—</b></div>
