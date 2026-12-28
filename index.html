@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-C30eEdQd.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BEvnFPxU.css">
+    <script type="module" crossorigin src="./assets/index-CRoF45ap.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Ckj9jhfQ.css">
   </head>
   <body>
     <header>
@@ -275,6 +275,11 @@
                   <option value="front">Спереди</option>
                 </select>
                 <small id="rad-note"></small>
+                <label for="rad-bank" id="rad-bank-label">Расположение вентиляторов</label>
+                <select id="rad-bank">
+                  <option value="inner">Со стороны корпуса</option>
+                  <option value="outer">Между радиатором и панелью</option>
+                </select>
                 <label
                   >Толщина радиатора, мм <input id="rad-mm" type="number" min="15" max="65" step="1" value="28"
                 /></label>
@@ -572,6 +577,24 @@
               Процент показывает, какая доля воздуха, вошедшего с торцов, прошла кулер насквозь.
               Расход дан в условных единицах. Температуры воздуха учитывают и боковой приток.
             </p>
+          </details>
+          <details class="advanced" id="aio-flow" hidden>
+            <summary>Продув СЖО <span id="aio-rate"></span></summary>
+            <div class="tower-status">
+              <strong id="aio-airs"></strong>
+              <button type="button" id="aio-xray" aria-pressed="false">X-Ray СЖО</button>
+            </div>
+            <p id="aio-layout"></p>
+            <strong id="aio-destination"></strong>
+            <table>
+              <thead>
+                <tr><th>Вентиляторы</th><th>К панели</th><th>В корпус</th></tr>
+              </thead>
+              <tbody id="aio-rows"></tbody>
+            </table>
+            <p>В таблице показан расход через всю толщину радиатора по секциям.
+              Стрелка показывает температуру воздуха на входе и выходе.
+              X-Ray выделяет частицы в рёбрах и ещё 1,5 с после выхода.</p>
           </details>
           <details class="advanced" id="gpu-flow" hidden>
             <summary>Продув видеокарты <span id="gpu-rate"></span></summary>
