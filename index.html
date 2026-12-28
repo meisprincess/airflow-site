@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-DLUtCjno.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BpKlCRzI.css">
+    <script type="module" crossorigin src="./assets/index-VvPHmuAC.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-cGAhJCxq.css">
   </head>
   <body>
     <header>
@@ -553,6 +553,26 @@
           <div id="heat-values"></div>
           <div id="heat-info"></div>
         </div>
+          <details class="advanced" id="tower-flow" hidden>
+            <summary>Продув кулера CPU <span id="tower-share"></span></summary>
+            <div class="tower-status">
+              <strong id="tower-direction"></strong>
+              <button type="button" id="tower-xray" aria-pressed="false">X-Ray кулера</button>
+            </div>
+            <table>
+              <thead>
+                <tr><th>Башня</th><th>Поток</th><th>Вход → выход</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row"></th><td></td><td></td></tr>
+                <tr><th scope="row">Задняя</th><td></td><td></td></tr>
+              </tbody>
+            </table>
+            <p>
+              Процент показывает, какая доля воздуха, вошедшего с торцов, прошла кулер насквозь.
+              Расход дан в условных единицах. Температуры воздуха учитывают и боковой приток.
+            </p>
+          </details>
           <details class="advanced" id="power-details">
             <summary>Температуры и мощность</summary>
             <div id="temps"></div>
