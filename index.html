@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-Bxs4Ycb0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-cGAhJCxq.css">
+    <script type="module" crossorigin src="./assets/index-BEYrlqEQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BEvnFPxU.css">
   </head>
   <body>
     <header>
@@ -572,6 +572,26 @@
               Процент показывает, какая доля воздуха, вошедшего с торцов, прошла кулер насквозь.
               Расход дан в условных единицах. Температуры воздуха учитывают и боковой приток.
             </p>
+          </details>
+          <details class="advanced" id="gpu-flow" hidden>
+            <summary>Продув видеокарты <span id="gpu-rate"></span></summary>
+            <div class="tower-status">
+              <strong id="gpu-airs"></strong>
+              <button type="button" id="gpu-xray" aria-pressed="false">X-Ray GPU</button>
+            </div>
+            <label id="gpu-fin-control">Каналы рёбер
+              <select id="gpu-fin-direction">
+                <option value="auto">Авто</option>
+                <option value="cross">Поперёк карты</option>
+                <option value="length">Вдоль карты</option>
+                <option value="split">Две секции</option>
+              </select>
+            </label>
+            <div id="gpu-path-title"></div>
+            <div id="gpu-exits"></div>
+            <p id="gpu-flow-note"></p>
+            <p>Стрелка показывает нагрев воздуха. Полосы показывают, куда он выходит из радиатора.
+              X-Ray выделяет частицы между рёбрами и ещё 1,5 с после выхода.</p>
           </details>
           <details class="advanced" id="power-details">
             <summary>Температуры и мощность</summary>
