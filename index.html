@@ -42,8 +42,8 @@
       })();
     </script>
     
-    <script type="module" crossorigin src="./assets/index-h4017Aig.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DAQDm0ZV.css">
+    <script type="module" crossorigin src="./assets/index-TzsUQNMw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BlAiFkcW.css">
   </head>
   <body>
     <header>
@@ -124,7 +124,14 @@
       </aside>
 
       <!-- Центр: 3D -->
-      <section id="viewport"></section>
+      <section id="viewport">
+        <div id="view-info">
+          <button type="button" id="focus-label" hidden title="Снять выделение и вернуться к обзору"></button>
+          <div id="surface-scale" hidden title="Цвет по расчётной температуре детали. Кулер — по CPU или жидкости СЖО.">
+            <span>25 °C</span><i></i><span>95 °C</span>
+          </div>
+        </div>
+      </section>
         <div id="tools" role="group" aria-label="Инструменты сцены">
           <button id="pick-case" aria-label="Выбрать корпус" title="Выбрать корпус">
             <svg viewBox="0 0 24 24">
@@ -140,6 +147,10 @@
             <svg viewBox="0 0 24 24">
               <path d="M2 8h11a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M2 16h11a3 3 0 1 1-3 3" /></svg
             ><span>Поток</span>
+          </button>
+          <button id="part-heat" aria-label="Окраска деталей по температуре" title="Нагрев деталей · цвет по расчётной температуре" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M9 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0ZM12 10v8M18 5h3m-3 4h2"/></svg>
+            <span>Нагрев</span>
           </button>
           <button id="reset-view" aria-label="Сбросить ракурс" title="Сбросить ракурс">
             <svg viewBox="0 0 24 24">
@@ -398,15 +409,16 @@
             <li>Показывать на карте эффективности, как каждый вентилятор влияет на температуру компонентов.</li>
           </ul>
         </details>
-        <details>
+          <details data-stage="3" class="done">
           <summary>
-            <small>3D-сцена · 3 задачи</small>
+              <small>Этап 3 · 3 задачи</small>
+              <span>Выполнено ✓</span>
             <strong>Визуал</strong>
           </summary>
           <ul>
-            <li><b>Цветовая температура корпуса.</b> Плавная окраска поверхностей комплектующих в зависимости от нагрева.</li>
-            <li><b>Подсветка выбранной детали.</b> Тонкий светящийся контур и небольшое затемнение остальных компонентов.</li>
-            <li><b>Плавное перемещение камеры</b> при выборе комплектующей.</li>
+              <li><b>Нагрев.</b> Кнопка с термометром окрашивает детали по расчётной температуре.</li>
+              <li><b>Подсветка.</b> Выберите деталь в сцене или нажмите «В 3D» в сборке. Контур выделит её на фоне остальных деталей.</li>
+              <li><b>Плавное наведение камеры.</b> Для возврата нажмите на название детали в сцене или Esc.</li>
           </ul>
         </details>
         <details>
