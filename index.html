@@ -10,8 +10,8 @@
     <title>AirFlow Lab — 3D-визуализация продуваемости корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/index-BrPl8eVV.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DjkKuXKi.css">
+    <script type="module" crossorigin src="./assets/index-DCMSwmn2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DSVL3-_K.css">
   </head>
   <body>
     <header>
@@ -25,6 +25,16 @@
       <button data-panel="builder">Сборка</button>
       <button data-panel="telemetry">Вентиляторы</button>
       <button data-panel="simulations">Симуляции</button>
+      <div id="build-history" role="group" aria-label="История сборки">
+        <button id="build-undo" disabled aria-label="Отменить" title="Отменить (Ctrl+Z)">↶</button>
+        <button id="build-redo" disabled aria-label="Повторить" title="Повторить (Ctrl+Y)">↷</button>
+      </div>
+      <button id="panel-collapse" type="button" aria-label="Свернуть панель" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="3" />
+          <path d="M15 4v16M7 9l3 3-3 3" />
+        </svg>
+      </button>
     </div>
     <div id="drop-targets" role="group" aria-label="Свободные крепления"></div>
     <main>
@@ -326,19 +336,20 @@
       <aside id="roadmap" aria-labelledby="roadmap-title" hidden>
         <button class="dismiss" aria-label="Закрыть планы обновления">×</button>
         <h2 id="roadmap-title">Планы обновления</h2>
-        <details data-stage="1" open>
+        <details data-stage="1" class="done">
           <summary>
             <small>Этап 1 · 4 задачи</small>
+            <span>Выполнено ✓</span>
             <strong>Удобство</strong>
           </summary>
           <ul>
-            <li>Устранить наложения меню, кнопок и показателей на узких и низких экранах.</li>
-            <li>Добавить историю изменений всей сборки с отменой и повтором действий (Ctrl+Z и Ctrl+Y).</li>
-            <li>Сделать графики удобнее для чтения и редактирования.</li>
-            <li>Разрешить сворачивать боковые панели, чтобы освободить место для 3D-сцены.</li>
+            <li>Меню, показатели и 3D-сцена подстраиваются под доступное место.</li>
+            <li>Ctrl+Z и Ctrl+Y отменяют и повторяют до 100 изменений сборки в текущей вкладке.</li>
+            <li>В редакторе видна исходная кривая, а на графиках тестов можно выбрать момент времени.</li>
+            <li>Кнопка в верхнем меню сворачивает и возвращает панель без потери настроек.</li>
           </ul>
         </details>
-        <details data-stage="2">
+        <details data-stage="2" open>
           <summary>
             <small>Этап 2 · 3 задачи</small>
             <strong>Аналитика</strong>
