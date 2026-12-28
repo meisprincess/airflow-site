@@ -42,8 +42,8 @@
       })();
     </script>
     
-    <script type="module" crossorigin src="./assets/index-TzsUQNMw.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BlAiFkcW.css">
+    <script type="module" crossorigin src="./assets/index-C9202wnc.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DRYsXVsZ.css">
   </head>
   <body>
     <header>
@@ -317,15 +317,39 @@
               </details>
             </section>
             <section id="cool-curve" hidden>
-              <strong id="curve-title"></strong>
+              <div class="curve-heading">
+                <strong id="curve-title"></strong>
+                <select id="curve-sensor" class="curve-source" aria-label="Датчик температуры" title="Датчик температуры">
+                  <option value="cpu">CPU</option>
+                  <option value="gpu">GPU</option>
+                  <option value="case">Воздух</option>
+                </select>
+              </div>
               <small id="curve-scope"></small>
+              <div class="curve-options">
+                <select id="curve-profile" aria-label="Профиль оборотов">
+                  <option value="" disabled>Своя кривая</option>
+                  <option value="quiet">Тишина</option>
+                  <option value="balanced">Баланс</option>
+                  <option value="performance">Производительность</option>
+                </select>
+                <label title="Остановить вентилятор ниже температуры первой точки"><input id="curve-zero" type="checkbox" /> Zero RPM</label>
+              </div>
               <div id="group-curve"></div>
+              <details id="curve-copy">
+                <summary>Копировать на другие вентиляторы</summary>
+                <small>При применении скопируются датчик, точки и Zero RPM. Обороты зависят от модели. Для членов группы или хаба включится индивидуальная кривая.</small>
+                <div id="curve-targets"></div>
+              </details>
+              <output id="group-status" role="status"></output>
               <div class="curve-actions">
-                <button id="curve-enable">Применить кривую</button>
+                <button id="curve-enable">Применить</button>
+                <button id="curve-cancel" disabled>Отменить изменения</button>
+              </div>
+              <div class="curve-modes">
                 <button id="curve-manual">Вручную</button>
                 <button id="curve-reset">По умолчанию</button>
               </div>
-              <output id="group-status" role="status"></output>
               <button id="group-delete" hidden>Распустить группу</button>
             </section>
             <section id="cool-parts" hidden><div id="internal-fans"></div></section>
@@ -433,19 +457,20 @@
             <li><b>Помощник по сборке ПК.</b> Подготовить пошаговую 3D-инструкцию по установке и подключению вентиляторов, настройке BIOS и проверке температур.</li>
           </ul>
         </details>
-        <details>
+          <details class="done">
           <summary>
             <small>Вентиляторы · 7 задач</small>
+              <span>Выполнено ✓</span>
             <strong>Редактор кривой оборотов</strong>
           </summary>
           <ul>
-            <li>Вынести текущую температуру, скорость в процентах и обороты над графиком.</li>
-            <li>Показывать исходную кривую пунктиром во время редактирования.</li>
-            <li>Подсвечивать изменённые строки таблицы.</li>
-            <li>Указывать датчик температуры рядом с названием вентилятора.</li>
-            <li>Добавить отмену неприменённых изменений.</li>
-            <li>Добавить профили «Тишина», «Баланс» и «Производительность».</li>
-            <li>Разрешить копирование кривой между вентиляторами.</li>
+              <li>Температура, процент скорости и обороты видны над графиком.</li>
+              <li>Пунктир показывает исходную кривую до применения изменений.</li>
+              <li>Изменённые строки таблицы подсвечены.</li>
+              <li>Датчик можно выбрать рядом с названием вентилятора.</li>
+              <li>«Отменить изменения» возвращает последнюю применённую кривую.</li>
+              <li>Доступны профили «Тишина», «Баланс» и «Производительность».</li>
+              <li>Чтобы скопировать кривую, отметьте другие вентиляторы и нажмите «Применить».</li>
           </ul>
         </details>
       </aside>
