@@ -42,8 +42,8 @@
       })();
     </script>
     
-    <script type="module" crossorigin src="./assets/index-63lQu8QA.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DMXYZNxW.css">
+    <script type="module" crossorigin src="./assets/index-ns476dhi.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dt2-Ye8f.css">
   </head>
   <body>
     <header>
@@ -63,6 +63,7 @@
         </svg>
         Анализ
       </button>
+      <button data-panel="studio" aria-controls="studio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>Студия</button>
       <button data-panel="special" aria-controls="special">Специальные возможности</button>
       <div id="build-history" role="group" aria-label="История сборки">
         <button id="build-undo" disabled aria-label="Отменить" title="Отменить (Ctrl+Z)">↶</button>
@@ -389,6 +390,43 @@
           </aside>
         </div>
 
+      <aside id="studio" hidden aria-labelledby="studio-title">
+        <button class="dismiss" aria-label="Закрыть студию">×</button>
+        <h2 id="studio-title">Студия</h2>
+        <section>
+          <h3>ARGB-студия <input id="rgb-on" type="checkbox" aria-label="Включить подсветку ARGB"></h3>
+          <div id="rgb-strip"></div>
+          <label>Эффект<select id="rgb-fx">
+            <option value="wave">Волна</option><option value="rainbow">Спектр</option>
+            <option value="pulse">Дыхание</option><option value="solid">Один цвет</option>
+          </select></label>
+          <label>Зона<select id="rgb-zone"><option value="all">Все вентиляторы</option><option value="case">Корпус</option><option value="cpu">Кулер / СЖО</option><option value="gpu">Видеокарта</option></select></label>
+          <div id="rgb-palette">
+            <input id="rgb-a" type="color" value="#19edff" aria-label="Первый цвет">
+            <input id="rgb-b" type="color" value="#ab49ff" aria-label="Второй цвет">
+            <button title="Полярное сияние" data-colors="#19edff #ab49ff"></button>
+            <button title="Закат" data-colors="#ff365c #ffbc42"></button>
+            <button title="Мята" data-colors="#16ffc4 #318bff"></button>
+            <button title="Сакура" data-colors="#ff4fbe #fff0fb"></button>
+          </div>
+          <label>Яркость<input id="rgb-light" type="range" min="0" max="100" value="90"><output></output></label>
+          <label>Скорость<input id="rgb-speed" type="range" min="0" max="200" value="60"><output></output></label>
+        </section>
+        <section>
+          <h3>Взрыв-схема <button id="spread-toggle">Раздвинуть</button></h3>
+          <label>Разнос<input id="spread" type="range" min="0" max="100" value="0"><output></output></label>
+          <small>Детали смещаются только в кадре. Расчёт потока остаётся прежним.</small>
+        </section>
+        <section>
+          <h3>Фоторежим</h3>
+          <label>Свет<select id="studio-light"><option value="soft">Мягкий</option><option value="ice">Ледяной</option><option value="warm">Золотой час</option><option value="neon">Неон</option></select></label>
+          <label>Фон<select id="studio-bg"><option value="ink">Графит</option><option value="night">Северная ночь</option><option value="dawn">Рассвет</option><option value="white">Светлый</option><option value="alpha">Прозрачный</option></select></label>
+          <div id="studio-views"><button data-shot="hero">Обзор</button><button data-shot="side">Сбоку</button><button data-shot="front">Спереди</button></div>
+          <label>Размер<select id="shot-size"><option value="3840">4K · 3840 × 2160</option><option value="1920">HD · 1920 × 1080</option><option value="2048">Квадрат · 2048²</option></select></label>
+          <button id="save-shot">Сохранить PNG</button>
+          <small id="shot-status" role="status">Поверните модель мышью или измените масштаб колёсиком.</small>
+        </section>
+      </aside>
       <aside id="special" hidden aria-labelledby="special-title">
         <h2 id="special-title">Специальные возможности</h2>
         <details open>
@@ -462,7 +500,7 @@
             <li>Кнопка в верхнем меню сворачивает и возвращает панель без потери настроек.</li>
           </ul>
         </details>
-        <details data-stage="2" class="done" open>
+        <details data-stage="2" class="done">
           <summary>
             <small>Этап 2 · 3 задачи</small>
             <span>Выполнено ✓</span>
@@ -499,7 +537,55 @@
             <li><b>Помощник по сборке ПК.</b> Пошаговая инструкция с подсветкой в 3D помогает установить и подключить вентиляторы, настроить BIOS и проверить температуры.</li>
           </ul>
         </details>
-          <details class="done">
+        <details data-stage="5">
+          <summary>
+            <small>Этап 5 · 4 задачи</small>
+            <strong>Интеллектуальный помощник</strong>
+          </summary>
+          <ul>
+            <li>Автосборка ПК под задачи и бюджет.</li>
+            <li>Рекомендации по апгрейду с оценкой пользы каждой замены.</li>
+            <li>Рейтинг совместимых корпусов для выбранных деталей.</li>
+            <li>Подбор конфигурации по стоимости, нагреву и шуму.</li>
+          </ul>
+        </details>
+        <details data-stage="6" open>
+          <summary>
+            <small>Этап 6 · 4 задачи</small>
+            <strong>Визуализация и персонализация</strong>
+          </summary>
+          <ul>
+            <li><b class="studio-done">✓ </b>ARGB-студия с настройкой цветов, яркости и эффектов.</li>
+            <li><b class="studio-done">✓ </b>Фоторежим с выбором света, фона и экспортом в 4K.</li>
+            <li><b class="studio-done">✓ </b>Взрыв-схема с плавным раздвижением комплектующих.</li>
+            <li>Настройка цвета корпуса, материалов и прозрачности стекла.</li>
+          </ul>
+        </details>
+        <details data-stage="7">
+          <summary>
+            <small>Этап 7 · 4 задачи</small>
+            <strong>Новые симуляции</strong>
+          </summary>
+          <ul>
+            <li>Прослушивание примерного шума сборки.</li>
+            <li>Сезонные сценарии температуры в комнате.</li>
+            <li>Аварийные сценарии с остановкой помпы, перекрытием вентиляции и последовательным отказом вентиляторов.</li>
+            <li>Машина времени для моделирования нескольких лет эксплуатации.</li>
+          </ul>
+        </details>
+        <details data-stage="8">
+          <summary>
+            <small>Этап 8 · 4 задачи</small>
+            <strong>Сообщество</strong>
+          </summary>
+          <ul>
+            <li>Ссылка для открытия сборки на другом устройстве.</li>
+            <li>Галерея пользовательских проектов.</li>
+            <li>Соревнования по охлаждению и тишине при заданном бюджете.</li>
+            <li>Паспорт сборки в PDF с изображениями, характеристиками и тестами.</li>
+          </ul>
+        </details>
+        <details class="done">
           <summary>
             <small>Вентиляторы · 7 задач</small>
               <span>Выполнено ✓</span>
