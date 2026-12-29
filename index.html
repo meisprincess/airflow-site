@@ -42,8 +42,8 @@
       })();
     </script>
     
-    <script type="module" crossorigin src="./assets/index-CqSotRxz.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CM4Z0UN1.css">
+    <script type="module" crossorigin src="./assets/index-63lQu8QA.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DMXYZNxW.css">
   </head>
   <body>
     <header>
@@ -640,6 +640,7 @@
           <details class="advanced" id="power-details">
             <summary>Температуры и мощность</summary>
             <div id="temps"></div>
+            <p id="drive-forecast" hidden></p>
             <details class="thermal-notes">
               <summary>Как рассчитаны температуры</summary>
               <p id="thermal-basis"></p>
@@ -690,15 +691,15 @@
                   rel="noopener"
                   >памяти</a
                 >
-                оценивается нагрев модуля, для
+                оценивается нагрев модуля. Строка «Накопитель» показывает оценку для всего диска.
+                Для M.2 NVMe отдельно приведён прогноз нагрева
                 <a
                   href="https://www.tomshardware.com/pc-components/cooling/samsung-990-pro-ssd-cooling-tested"
                   target="_blank"
                   rel="noopener"
-                  >NVMe</a
-                >
-                — контроллера. Радиатор M.2 учитывается, если указан у накопителя. Для SATA и HDD применены приближённые
-                коэффициенты.
+                  >контроллера</a>.
+                Радиатор учитывается, если указан у накопителя. При отсутствии данных о мощности
+                используются оценки по классу устройства и интерфейсу. Датчики конкретного SSD могут показывать другие значения.
               </p>
               <p>
                 <a href="https://www.techspot.com/review/2633-amd-b650-motherboards/" target="_blank" rel="noopener"
