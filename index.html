@@ -42,8 +42,8 @@
       })();
     </script>
     
-    <script type="module" crossorigin src="./assets/index-CbOFEFQ0.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CLJXj0eu.css">
+    <script type="module" crossorigin src="./assets/index-CTL0YCjB.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-hS6RTEEv.css">
   </head>
   <body>
     <header>
@@ -57,6 +57,7 @@
       <button data-panel="builder">Сборка</button>
       <button data-panel="telemetry">Вентиляторы</button>
       <button data-panel="simulations">Симуляции</button>
+      <button data-panel="special" aria-controls="special">Специальные возможности</button>
       <div id="build-history" role="group" aria-label="История сборки">
         <button id="build-undo" disabled aria-label="Отменить" title="Отменить (Ctrl+Z)">↶</button>
         <button id="build-redo" disabled aria-label="Повторить" title="Повторить (Ctrl+Y)">↷</button>
@@ -382,6 +383,39 @@
           </aside>
         </div>
 
+      <aside id="special" hidden aria-labelledby="special-title">
+        <h2 id="special-title">Специальные возможности</h2>
+        <details open>
+          <summary>Виртуальный дым</summary>
+          <p>Укажите точку в корпусе. Облако движется вместе с потоком.</p>
+          <div id="coordinates"></div>
+          <button id="puff">Выпустить дым</button> <button id="clear-puff">Очистить</button>
+          <output id="puff-info"></output>
+        </details>
+        <details>
+          <summary>А что, если?</summary>
+          <p>Начните эксперимент, измените детали или обороты в соседних вкладках и вернитесь для сравнения.</p>
+          <button id="trial">Начать эксперимент</button>
+          <div id="trial-actions" hidden>
+            <output id="difference"></output>
+            <button id="accept">Применить</button> <button id="reject">Отменить</button>
+          </div>
+        </details>
+        <details id="impact">
+          <summary>Карта эффективности</summary>
+          <p>Выберите вентилятор. Дым покажет путь потока в 3D, а расчёт — эффект отключения при тех же оборотах остальных вентиляторов.</p>
+          <button id="compare-fans">Сравнить все</button>
+          <span id="map-progress" role="status"></span>
+          <p class="map-key">Изменение при отключении, °C<br><b>+ теплее</b> · <b>− холоднее</b> · 0 без изменений</p>
+          <div id="fan-map"></div>
+          <output id="impact-result" aria-live="polite"></output>
+        </details>
+        <details id="guide">
+          <summary>Помощник по сборке ПК</summary>
+          <p id="instruction"></p>
+          <button id="previous-step">Назад</button> <button id="next-step">Далее</button>
+        </details>
+      </aside>
       <aside id="suggest" hidden aria-labelledby="suggest-title">
         <button class="dismiss" aria-label="Закрыть форму">×</button>
         <h2 id="suggest-title">Предложить комплектующие</h2>
@@ -422,15 +456,16 @@
             <li>Кнопка в верхнем меню сворачивает и возвращает панель без потери настроек.</li>
           </ul>
         </details>
-        <details data-stage="2" open>
+        <details data-stage="2" class="done" open>
           <summary>
             <small>Этап 2 · 3 задачи</small>
+            <span>Выполнено ✓</span>
             <strong>Аналитика</strong>
           </summary>
           <ul>
-            <li>Выявлять проблемы охлаждения, показывать их в 3D и предлагать способы исправления.</li>
-            <li>Добавить оценку сборки с пояснением, как температуры, шум и баланс потоков влияют на результат.</li>
-            <li>Показывать на карте эффективности, как каждый вентилятор влияет на температуру компонентов.</li>
+            <li>Диагностика показывает проблемы охлаждения в 3D и предлагает способы их устранения.</li>
+            <li>Оценка сборки показывает, сколько баллов дали температуры, шум и баланс потоков.</li>
+            <li>Карта эффективности сравнивает влияние каждого вентилятора на температуры CPU, GPU и SSD.</li>
           </ul>
         </details>
           <details data-stage="3" class="done">
@@ -445,16 +480,17 @@
               <li><b>Плавное наведение камеры.</b> Для возврата нажмите на название детали в сцене или Esc.</li>
           </ul>
         </details>
-        <details>
+        <details data-stage="4" class="done">
           <summary>
-            <small>Инструменты · 4 задачи</small>
+            <small>Этап 4 · 4 задачи</small>
+            <span>Выполнено ✓</span>
             <strong>Новые возможности AirFlow Lab</strong>
           </summary>
           <ul>
-            <li><b>Виртуальный дым.</b> Выпускать дым в выбранной точке корпуса и наблюдать за движением воздуха.</li>
-            <li><b>Режим «А что, если?»</b> Временно менять сборку, сравнивать результаты и одним нажатием применять или отменять изменения.</li>
-            <li><b>Интерактивная карта эффективности.</b> Выбирать вентилятор на карте из этапа 2 и видеть маршрут воздуха и изменение температур CPU, GPU и SSD при его отключении.</li>
-            <li><b>Помощник по сборке ПК.</b> Подготовить пошаговую 3D-инструкцию по установке и подключению вентиляторов, настройке BIOS и проверке температур.</li>
+            <li><b>Виртуальный дым.</b> Дым из выбранной точки корпуса показывает движение воздуха.</li>
+            <li><b>Режим «А что, если?»</b> Можно сравнить температуры до и после изменений, применить их или вернуть исходную сборку.</li>
+            <li><b>Интерактивная карта эффективности.</b> Выбор вентилятора показывает путь воздуха и прогноз температур CPU, GPU и SSD при его отключении.</li>
+            <li><b>Помощник по сборке ПК.</b> Пошаговая инструкция с подсветкой в 3D помогает установить и подключить вентиляторы, настроить BIOS и проверить температуры.</li>
           </ul>
         </details>
           <details class="done">
@@ -866,6 +902,20 @@
         <button id="close-analysis" aria-label="Закрыть анализ">×</button>
       </div>
       <p id="analysis-context"></p>
+      <section id="diagnostics" aria-label="Оценка сборки">
+        <div id="rating">
+          <div id="dial"><b id="grade"></b><span>из 100</span></div>
+          <div id="breakdown"></div>
+        </div>
+        <details id="criteria">
+          <summary>Как считаются баллы</summary>
+          <p>Температуры дают до 50 баллов. Берём самый горячий относительно ориентира компонент. Баллы плавно снижаются от 10 °C ниже ориентира до 10 °C выше. Ориентиры модели — CPU 80 °C, GPU 83 °C, SSD 65 °C.</p>
+          <p>За шум до 30 дБА начисляем 25 баллов, от 50 дБА — 0. За разницу потоков до 10% даём 25 баллов, при расхождении от 60% или отсутствии обмена — 0. Процент считаем от большего потока. Между границами баллы меняются линейно.</p>
+          <p>Это оценка модели при текущей нагрузке. Допустимые температуры зависят от конкретных деталей.</p>
+        </details>
+        <div class="check-heading"><strong>Диагностика</strong><button id="to-impact">Карта эффективности ↗</button></div>
+        <div id="findings"></div>
+      </section>
       <div id="cooling-report"></div>
       <small
         >Шум панельных вентиляторов и СЖО. Баланс по разнице вдува и выдува. Зона застоя — связная область слабого
