@@ -42,8 +42,9 @@
       })();
     </script>
     
-    <script type="module" crossorigin src="./assets/index-ns476dhi.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dt2-Ye8f.css">
+    <script type="module" crossorigin src="./assets/index-DEqY_N9T.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-DTouFxGd.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-BkyylvYu.css">
   </head>
   <body>
     <header>
@@ -393,6 +394,10 @@
       <aside id="studio" hidden aria-labelledby="studio-title">
         <button class="dismiss" aria-label="Закрыть студию">×</button>
         <h2 id="studio-title">Студия</h2>
+        <button id="open-reference" type="button" aria-haspopup="dialog" aria-controls="reference-view">
+          <strong>Эталонная сборка · RTX 5090</strong>
+          <span>Рассмотреть сборку и 9 деталей в 3D →</span>
+        </button>
         <section>
           <h3>ARGB-студия <input id="rgb-on" type="checkbox" aria-label="Включить подсветку ARGB"></h3>
           <div id="rgb-strip"></div>
@@ -933,6 +938,9 @@
     </main>
     <footer class="site-credit">powered by gasay.technology</footer>
 
+    <dialog id="reference-view" aria-label="Эталонная сборка с RTX 5090">
+      <form method="dialog"><button autofocus>← Вернуться в студию</button></form>
+    </dialog>
     <dialog id="remove-fan" aria-labelledby="remove-title">
       <h2 id="remove-title">Снять вентилятор?</h2>
       <p id="remove-info"></p>
