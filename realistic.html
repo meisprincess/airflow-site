@@ -7,7 +7,7 @@
     <title>AirFlow Lab · Реалистичные корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/realistic-CWvppO5t.js"></script>
+    <script type="module" crossorigin src="./assets/realistic-C7e6a-mk.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/OrbitControls-Cf0GuLEL.js">
     <link rel="modulepreload" crossorigin href="./assets/airflow-BMoWGWQu.js">
@@ -57,12 +57,17 @@
           <p id="real-operating" role="status" class="subtle"></p>
           <div id="real-part-selectors"></div>
           <div class="checks"><label><input id="real-ssd-cover" type="checkbox" /> Снять крышку M.2 для осмотра</label></div>
-          <p class="subtle">Поток корпуса учитывает паспортный расход/RPM, но не измеренную кривую давления. Тепло RAM и SSD отдельно не рассчитывается. Верхние вентиляторы пока входят в комплект СЖО.</p>
+          <p class="subtle">Поток корпуса учитывает паспортный расход/RPM, но не измеренную кривую давления. Тепло RAM и SSD отдельно не рассчитывается. Верхние вентиляторы входят в комплект СЖО; при башне эти места свободны.</p>
         </section>
         <section class="card" aria-labelledby="real-control-title">
           <h2 id="real-control-title">Управление потоком</h2>
-          <label class="split" for="real-rpm">Корпус / СЖО <output id="real-rpm-value">1200 об/мин</output></label>
+          <label class="split" for="real-rpm"><span id="real-case-rpm-label">Корпус / СЖО</span> <output id="real-rpm-value">1200 об/мин</output></label>
           <input id="real-rpm" type="range" min="0" max="1800" value="1200" step="50" />
+          <div id="real-cpu-rpm-wrap" hidden>
+            <label class="split" for="real-cpu-rpm">NH-U12S · NF-F12 <output id="real-cpu-rpm-value">1200 об/мин</output></label>
+            <input id="real-cpu-rpm" type="range" min="0" max="1500" value="1200" step="50" />
+            <p class="subtle">Башня: вентилятор подаёт воздух от передней стороны корпуса к задней. Обороты независимы.</p>
+          </div>
           <label class="split" for="real-gpu-rpm"><span id="real-gpu-label">GPU</span> <output id="real-gpu-rpm-value">1200 об/мин</output></label>
           <input id="real-gpu-rpm" type="range" min="0" max="1800" value="1200" step="50" />
           <p id="real-gpu-direction" class="subtle"></p>
@@ -89,6 +94,8 @@
             <dt>Приток в радиатор GPU (усл. ед.)</dt><dd id="real-gpu-flow">-</dd>
             <dt>Выход через окно GPU (усл. ед.)</dt><dd id="real-gpu-window">-</dd>
             <dt id="real-gpu-bracket-label" hidden>Выход через заднюю решётку GPU (усл. ед.)</dt><dd id="real-gpu-bracket" hidden>—</dd>
+            <dt id="real-cpu-flow-label" hidden>Поток башни к задней стенке (усл. ед.)</dt><dd id="real-cpu-flow" hidden>—</dd>
+            <dt id="real-cpu-outlet-label" hidden>Воздух на выходе башни CPU</dt><dd id="real-cpu-outlet" hidden>—</dd>
             <dt>Воздух на выходе GPU</dt><dd id="real-gpu-outlet">-</dd>
           </dl>
           <p class="subtle">Это оценка температуры воздуха, а не датчики компонентов. Мелкие детали и характеристики вентиляторов упрощены; цвет показывает относительный нагрев.</p>
