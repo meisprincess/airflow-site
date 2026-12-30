@@ -7,7 +7,7 @@
     <title>AirFlow Lab · Реалистичные корпуса</title>
     <link rel="icon" href="data:," />
     
-    <script type="module" crossorigin src="./assets/realistic-ChzZLJqD.js"></script>
+    <script type="module" crossorigin src="./assets/realistic-BMB0Tago.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/OrbitControls-Cf0GuLEL.js">
     <link rel="modulepreload" crossorigin href="./assets/airflow-BMoWGWQu.js">
@@ -49,8 +49,11 @@
         </section>
         <section class="card" aria-labelledby="real-control-title">
           <h2 id="real-control-title">Управление потоком</h2>
-          <label class="split" for="real-rpm">Обороты <output id="real-rpm-value">1200 об/мин</output></label>
+          <label class="split" for="real-rpm">Корпус / СЖО <output id="real-rpm-value">1200 об/мин</output></label>
           <input id="real-rpm" type="range" min="0" max="1800" value="1200" step="50" />
+          <label class="split" for="real-gpu-rpm">RTX 5090 · 4 вентилятора <output id="real-gpu-rpm-value">1200 об/мин</output></label>
+          <input id="real-gpu-rpm" type="range" min="0" max="1800" value="1200" step="50" />
+          <p class="subtle">GPU: три вентилятора подают воздух снизу; четвёртый вытягивает его через верхнее окно.</p>
           <label class="split" for="real-load">Тепловая нагрузка <output id="real-load-value">60%</output></label>
           <input id="real-load" type="range" min="0" max="100" value="60" step="5" />
           <fieldset id="real-zones">
@@ -71,6 +74,9 @@
             <dt>В комнате</dt><dd>24 °C</dd>
             <dt>Средняя в корпусе</dt><dd id="real-air">—</dd>
             <dt>Источники тепла CPU / GPU</dt><dd id="real-watts">—</dd>
+            <dt>Приток в радиатор GPU (усл. ед.)</dt><dd id="real-gpu-flow">-</dd>
+            <dt>Выход через окно GPU (усл. ед.)</dt><dd id="real-gpu-window">-</dd>
+            <dt>Воздух на выходе GPU</dt><dd id="real-gpu-outlet">-</dd>
           </dl>
           <p class="subtle">Это оценка температуры воздуха, а не датчики компонентов. Мелкие детали и характеристики вентиляторов упрощены; цвет показывает относительный нагрев.</p>
         </section>
