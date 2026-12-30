@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>AirFlow Lab · Реалистичные корпуса</title>
+    <link rel="icon" href="data:," />
+    
+    <script type="module" crossorigin src="./assets/realistic-ETckolGV.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="modulepreload" crossorigin href="./assets/OrbitControls-Cyd-_RMV.js">
+    <link rel="modulepreload" crossorigin href="./assets/airflow-Dfr-6YaI.js">
+    <link rel="modulepreload" crossorigin href="./assets/hero-build-BTiv-q0N.js">
+    <link rel="stylesheet" crossorigin href="./assets/realistic-BNwtk13z.css">
+  </head>
+  <body>
+    <main class="workbench">
+      <section class="view" aria-label="Интерактивная 3D-сцена">
+        <div id="real-viewport" class="viewport"></div>
+        <!-- The shared Airflow constructor inserts its unused origin panel here. -->
+        <input id="heat-mode" type="hidden" value="heat" />
+        <div class="view-caption">
+          <span class="overline"><span class="dot"></span> ОТДЕЛЬНАЯ СИМУЛЯЦИЯ</span>
+          <strong id="real-view-title">AirFlow Lab</strong>
+          <span>Перетаскивание — поворот · Колесо — масштаб</span>
+        </div>
+        <div class="view-legend" aria-label="Легенда потоков">
+          <span><i class="cold"></i>Холоднее</span><span><i class="warm"></i>Теплее</span>
+        </div>
+        <p id="real-status" class="message" role="status">Загружаем 3D-сцену…</p>
+      </section>
+      <aside class="panel" aria-label="Настройки реалистичной сборки">
+        <header class="heading">
+          <p class="overline">AIRFLOW LAB / REALISTIC</p>
+          <h1>Реалистичные<br />корпуса</h1>
+          <p>Проверенные модели по артикулам. Расчёт отдельно от классического конструктора.</p>
+        </header>
+        <section class="card">
+          <label for="real-case" class="card-title">Корпус</label>
+          <select id="real-case"></select>
+          <p id="real-dimensions" class="dimension"></p>
+          <p id="real-note" class="subtle"></p>
+          <a id="real-source" target="_blank" rel="noopener noreferrer">Характеристики производителя ↗</a>
+          <details>
+            <summary>Комплектующие сцены</summary>
+            <ul id="real-parts"></ul>
+          </details>
+        </section>
+        <section class="card" aria-labelledby="real-control-title">
+          <h2 id="real-control-title">Управление потоком</h2>
+          <label class="split" for="real-rpm">Обороты <output id="real-rpm-value">1200 об/мин</output></label>
+          <input id="real-rpm" type="range" min="0" max="1800" value="1200" step="50" />
+          <label class="split" for="real-load">Тепловая нагрузка <output id="real-load-value">60%</output></label>
+          <input id="real-load" type="range" min="0" max="100" value="60" step="5" />
+          <fieldset id="real-zones">
+            <legend>Вентиляторы сцены</legend>
+          </fieldset>
+          <div class="checks">
+            <label><input id="real-glass" type="checkbox" /> Снять стекло</label>
+            <label><input id="real-tracer" type="checkbox" checked /> Показывать поток</label>
+          </div>
+          <div class="actions">
+            <button type="button" id="real-pause" aria-pressed="false">Пауза</button>
+            <button type="button" id="real-camera">Сбросить вид</button>
+          </div>
+        </section>
+        <section class="card metrics" aria-labelledby="real-metrics-title">
+          <h2 id="real-metrics-title">Расчёт воздуха</h2>
+          <dl>
+            <dt>В комнате</dt><dd>24 °C</dd>
+            <dt>Средняя в корпусе</dt><dd id="real-air">—</dd>
+            <dt>Источники тепла CPU / GPU</dt><dd id="real-watts">—</dd>
+          </dl>
+          <p class="subtle">Это оценка температуры воздуха, а не датчики компонентов. Мелкие детали и характеристики вентиляторов упрощены; цвет показывает относительный нагрев.</p>
+        </section>
+      </aside>
+    </main>
+  </body>
+</html>
