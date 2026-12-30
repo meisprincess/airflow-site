@@ -40,11 +40,11 @@
           render();
         });
       })();
-    </script>
+    </script>
     
-    <script type="module" crossorigin src="./assets/index-Dcj1R1_Z.js"></script>
+    <script type="module" crossorigin src="./assets/index-Bfu3wJn0.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/OrbitControls-DTouFxGd.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-BkyylvYu.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-aokGpi68.css">
   </head>
   <body>
     <header>
@@ -882,7 +882,7 @@
               <summary>Датчики ПК</summary>
               <small
                 >В Chrome или Edge выберите обновляемый журнал HWiNFO (.csv), MSI Afterburner (.hml) или live.json. Чтение
-                раз в 2 с только на этом устройстве. Показания отделены от расчёта.</small
+                раз в 2 с только на этом устройстве. Δ = датчик − расчёт. Для сравнения задайте ту же сборку, нагрузку и температуру комнаты.</small
               >
               <button id="sync-start">Выбрать файл датчиков</button>
               <button id="sync-stop" disabled>Отключить</button>
@@ -891,9 +891,13 @@
               <details>
                 <summary>Локальное приложение для Windows</summary>
                 <small
-                  >Скачайте и запустите скрипт PowerShell. Он пишет загрузку CPU, доступные температуры Libre Hardware
-                  Monitor и NVIDIA в %LOCALAPPDATA%\AirFlowLab\live.json. Выберите этот файл выше. Для остановки записи
-                  нажмите Ctrl+C в PowerShell.</small
+                  >Для AIDA64 откройте «Настройки → Мониторинг оборудования → Внешние приложения», включите
+                  «Общая память» (Enable shared memory) и выберите датчики CPU и одной видеокарты. Оставьте AIDA64 запущенной.</small
+                >
+                <small
+                  >Скачайте заново и запустите AirFlow-Sensors.ps1. Он сохраняет показания AIDA64, а при их отсутствии
+                  использует Libre Hardware Monitor или NVIDIA. Выберите %LOCALAPPDATA%\AirFlowLab\live.json выше.
+                  Для остановки нажмите Ctrl+C в PowerShell.</small
                 >
                 <button id="sync-download">Скачать AirFlow-Sensors.ps1</button>
               </details>
@@ -938,7 +942,7 @@
       </aside>
     </main>
     <footer class="site-credit">powered by gasay.technology</footer>
-
+
     <dialog id="reference-view" aria-label="Эталонная сборка с RTX 5090">
       <form method="dialog"><button autofocus>← Вернуться в студию</button></form>
     </dialog>
