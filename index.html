@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <title>AirFlow Lab — два режима</title>
-    <script type="module" crossorigin src="./assets/portal-CYgyyCq_.js"></script>
+    <title>AirFlow Lab</title>
+    <script type="module" crossorigin src="./assets/portal-ByMX7fPY.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="stylesheet" crossorigin href="./assets/portal-o2mlrX1a.css">
   </head>
@@ -13,14 +13,14 @@
     <header class="portal-header">
       <strong>AirFlow <span>Lab</span></strong>
       <nav role="tablist" aria-label="Режимы AirFlow">
-        <button type="button" id="tab-realistic" role="tab" aria-controls="panel-realistic" aria-selected="true">Реалистичные корпуса</button>
-        <button type="button" id="tab-classic" role="tab" aria-controls="panel-classic" aria-selected="false" tabindex="-1">Классический AirFlow</button>
+        <button type="button" id="tab-realistic" role="tab" aria-controls="panel-realistic" aria-selected="false" tabindex="-1" hidden>Реалистичные корпуса</button>
+        <button type="button" id="tab-classic" role="tab" aria-controls="panel-classic" aria-selected="true">Классический AirFlow</button>
       </nav>
     </header>
     <main>
-      <section id="panel-realistic" role="tabpanel" aria-labelledby="tab-realistic"></section>
-      <section id="panel-classic" role="tabpanel" aria-labelledby="tab-classic" hidden></section>
+      <section id="panel-realistic" role="tabpanel" aria-labelledby="tab-realistic" hidden></section>
+      <section id="panel-classic" role="tabpanel" aria-labelledby="tab-classic"></section>
     </main>
-    <noscript>Для переключения режимов нужен JavaScript. <a href="./realistic.html">Реалистичные корпуса</a>.</noscript>
+    <noscript>Для работы AirFlow Lab нужен JavaScript.</noscript>
   </body>
 </html>
