@@ -40,13 +40,13 @@
           render();
         });
       })();
-    </script>
+    </script>
     
-    <script type="module" crossorigin src="./assets/index-CbFxuHJA.js"></script>
+    <script type="module" crossorigin src="./assets/index-B3Qk6nxc.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
     <link rel="modulepreload" crossorigin href="./assets/OrbitControls-O3W1WU3X.js">
-    <link rel="modulepreload" crossorigin href="./assets/airflow-BXbuYEC0.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-aokGpi68.css">
+    <link rel="modulepreload" crossorigin href="./assets/airflow-C0P26VhJ.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DwXLDcT4.css">
   </head>
   <body>
     <header>
@@ -362,6 +362,7 @@
                 <button id="curve-reset">По умолчанию</button>
               </div>
               <button id="group-delete" hidden>Распустить группу</button>
+              <div id="curve-bios"></div>
             </section>
             <section id="cool-parts" hidden><div id="internal-fans"></div></section>
             <section id="cool-aio" hidden>
@@ -620,6 +621,7 @@
           </button>
         </form>
         <p id="library-message" role="status"></p>
+        <button id="exchange-open" type="button">Ссылка, импорт и PDF</button>
         <div id="saved-list"></div>
         <h3>Сравнение сборок</h3>
         <div id="comparison"></div>
@@ -906,7 +908,7 @@
               </details>
             </details>
             <details id="calibration">
-              <summary>Калибровка температур <small id="cal-state"></small></summary>
+              <summary>Калибровка и проверка температур <small id="cal-state"></small></summary>
               <div id="cal-body">
                 <strong id="cal-context"></strong>
                 <div id="cal-model"></div>
@@ -938,6 +940,38 @@
                   >Замеры хранятся в этом браузере отдельно для каждой сборки, нагрузки и настройки вентиляторов.</small
                 >
                 <div id="cal-history"></div>
+                <small id="cal-previous" hidden></small>
+                <details id="validation-panel">
+                  <summary>Проверить модель по контрольному журналу</summary>
+                  <small id="validation-state" role="status">Контрольных прогонов пока нет.</small>
+                  <ol>
+                    <li>Повторите сборку, положение панелей, нагрузку и фиксированные обороты всех вентиляторов в Classic и на ПК.</li>
+                    <li>Дождитесь стабилизации температуры. Запишите отдельный прогон HWiNFO CSV или MSI Afterburner HML с одним датчиком на чип. Выберите пакет CPU или Tctl/Tdie и ядро GPU.</li>
+                    <li>Укажите измеренную температуру комнаты и выберите журнал. Сверьте датчики и разброс перед расчётом.</li>
+                  </ol>
+                  <form id="validation-form">
+                    <fieldset id="validation-entry" disabled>
+                      <label>Комната, °C<input name="ambient" type="number" step="any" min="-10" max="55" required /></label>
+                      <label>Пакет CPU, Вт<input name="cpuWatts" type="number" step="any" min="0" max="2000" /></label>
+                      <label>Плата GPU, Вт<input name="gpuWatts" type="number" step="any" min="0" max="2000" /></label>
+                      <label>Точность CPU, ±°C<input name="cpuAccuracy" type="number" step="any" min="0" max="20" /></label>
+                      <label>Точность GPU, ±°C<input name="gpuAccuracy" type="number" step="any" min="0" max="20" /></label>
+                      <label>Журнал<input id="validation-file" type="file" accept=".csv,.hml,text/csv" /></label>
+                      <small>Мощность и точность датчиков можно оставить пустыми. AIDA64 Live показывает текущие показания, для этой проверки нужен журнал с рядом отсчётов.</small>
+                      <output id="validation-preview" role="status"></output>
+                      <label>
+                        <input name="independent" type="checkbox" required />
+                        Это отдельный прогон. Его данные, в том числе вручную внесённые показания, не использовались для калибровки.
+                      </label>
+                      <button id="validation-submit" type="submit" disabled>Сравнить с расчётом</button>
+                    </fieldset>
+                  </form>
+                  <p id="validation-message" role="status"></p>
+                  <small>Δ = датчик − расчёт. P05–P95 показывает разброс отсчётов, а дрейф сравнивает медианы начала и конца записи. Это не доверительный интервал модели.</small>
+                  <small>Сравнение относится к указанной сборке, мощности, оборотам и датчикам. При вводе измеренных Вт поправка для профиля нагрузки не применяется. Происхождение старых замеров можно проверить только по вашим записям.</small>
+                  <small>Локально сохраняются сводки и отпечатки. Численная проверка не заменяет измерения расхода воздуха.</small>
+                  <div id="validation-results"></div>
+                </details>
               </div>
             </details>
           </details>
@@ -994,6 +1028,8 @@
             </select></label
           >
           <output id="test-time"></output>
+          <button type="button" id="test-share">Поделиться экспериментом</button>
+          <button type="button" id="test-report" disabled>Отчёт запуска в PDF</button>
         </div>
       </form>
       <p id="test-info" role="status"></p>
@@ -1052,5 +1088,37 @@
         «Симуляциях».</small
       >
     </dialog>
+    <dialog id="exchange-dialog" aria-labelledby="exchange-title">
+      <header>
+        <h2 id="exchange-title">Обмен сборками</h2>
+        <button id="exchange-close" type="button" aria-label="Закрыть обмен сборками">×</button>
+      </header>
+      <button id="exchange-build" type="button">Поделиться текущей сборкой</button>
+      <form id="exchange-import">
+        <label for="exchange-input">Ссылка AirFlow Lab</label>
+        <div class="exchange-actions">
+          <input type="text" id="exchange-input" placeholder="Вставьте ссылку" required />
+          <button type="submit">Предпросмотр</button>
+        </div>
+        <label class="exchange-file">Открыть файл AirFlow Lab <input type="file" id="exchange-file" accept=".json,application/json" /></label>
+      </form>
+      <p id="exchange-description"></p>
+      <p id="exchange-message" role="status"></p>
+      <section id="exchange-export-options" hidden>
+        <label for="exchange-url">Ссылка для передачи</label>
+        <div class="exchange-actions">
+          <input type="text" id="exchange-url" readonly />
+          <button type="button" id="exchange-copy">Скопировать</button>
+        </div>
+        <small id="exchange-share-note"></small>
+      </section>
+      <section id="exchange-preview" aria-label="Предпросмотр настроек" hidden></section>
+      <div class="exchange-actions">
+        <button type="button" id="exchange-apply" hidden>Применить сборку</button>
+        <button type="button" id="exchange-download" hidden>Скачать JSON</button>
+        <button type="button" id="exchange-print" hidden>Печать / Сохранить PDF</button>
+      </div>
+    </dialog>
+    <article id="exchange-paper" lang="ru" hidden></article>
   </body>
 </html>
